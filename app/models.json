@@ -1,0 +1,262 @@
+{
+  "models": [
+    {
+      "id": "whisper-tiny",
+      "name": "Whisper tiny (stock)",
+      "task": "asr",
+      "engine": "whisper_hf",
+      "repo": "openai/whisper-tiny",
+      "revision": "169d4a4341b33bc18d8881c4b69c2e104e1cc0af",
+      "languages": [
+        { "code": "eng", "label": "English" },
+        { "code": "fra", "label": "French" },
+        { "code": "nld", "label": "Dutch" },
+        { "code": "swa", "label": "Swahili" }
+      ],
+      "size_mb": 155,
+      "device": "cpu",
+      "license": "apache-2.0",
+      "gated": false,
+      "allow_patterns": [
+        "config.json",
+        "generation_config.json",
+        "model.safetensors",
+        "preprocessor_config.json",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "vocab.json",
+        "merges.txt",
+        "special_tokens_map.json",
+        "added_tokens.json",
+        "normalizer.json"
+      ],
+      "notes": "39M params. Fastest option, but 100.9 WER on Swahili FLEURS. Good for checking the pipeline and for English/French/Dutch smoke tests.",
+      "metrics": {
+        "params_m": 39,
+        "speed": "fast",
+        "speed_note": "relative class, not measured on this machine",
+        "wer": { "swa": 100.9 },
+        "wer_set": "FLEURS, Whisper paper Table 13",
+        "wer_unmeasured": ["eng", "fra", "nld"]
+      },
+      "source": "https://huggingface.co/openai/whisper-tiny"
+    },
+    {
+      "id": "whisper-small",
+      "name": "Whisper small (stock)",
+      "task": "asr",
+      "engine": "whisper_hf",
+      "repo": "openai/whisper-small",
+      "revision": "973afd24965f72e36ca33b3055d56a652f456b4d",
+      "languages": [
+        { "code": "eng", "label": "English" },
+        { "code": "fra", "label": "French" },
+        { "code": "nld", "label": "Dutch" },
+        { "code": "swa", "label": "Swahili" }
+      ],
+      "size_mb": 971,
+      "device": "cpu",
+      "license": "apache-2.0",
+      "gated": false,
+      "allow_patterns": [
+        "config.json",
+        "generation_config.json",
+        "model.safetensors",
+        "preprocessor_config.json",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "vocab.json",
+        "merges.txt",
+        "special_tokens_map.json",
+        "added_tokens.json",
+        "normalizer.json"
+      ],
+      "notes": "244M params. The stock Swahili baseline: 73.7 WER on FLEURS, i.e. roughly three words in four wrong. Useful as the before in a comparison, not as a default. Cannot do Setswana or Sesotho at all.",
+      "metrics": {
+        "params_m": 244,
+        "speed": "medium",
+        "speed_note": "relative class, not measured on this machine",
+        "wer": { "swa": 73.7 },
+        "wer_set": "FLEURS, Whisper paper Table 13",
+        "wer_unmeasured": ["eng", "fra", "nld"]
+      },
+      "source": "https://huggingface.co/openai/whisper-small"
+    },
+    {
+      "id": "whisper-small-tsn",
+      "name": "Whisper small · Setswana (community)",
+      "task": "asr",
+      "engine": "whisper_hf",
+      "repo": "misterkissi/whisper-small-setswana",
+      "revision": "111431548ac79070bc07e607416b45c025d714dc",
+      "languages": [{ "code": "tsn", "label": "Setswana" }],
+      "size_mb": 971,
+      "device": "cpu",
+      "license": "cc-by-nc-sa-4.0",
+      "gated": false,
+      "allow_patterns": [
+        "config.json",
+        "generation_config.json",
+        "model.safetensors",
+        "preprocessor_config.json",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "vocab.json",
+        "merges.txt",
+        "special_tokens_map.json"
+      ],
+      "notes": "Light Setswana option (244M). Author reports 0.48 WER on an undocumented eval split, ranging 0.38-0.52 across checkpoints. Licence is non-commercial share-alike.",
+      "metrics": {
+        "params_m": 244,
+        "speed": "medium",
+        "speed_note": "relative class, not measured on this machine",
+        "wer": { "tsn": 48.04 },
+        "wer_set": "author eval split (5000 steps, test set undocumented)",
+        "wer_unmeasured": []
+      },
+      "source": "https://huggingface.co/misterkissi/whisper-small-setswana"
+    },
+    {
+      "id": "whisper-turbo-tsn",
+      "name": "Whisper turbo · Setswana (DSFSI)",
+      "task": "asr",
+      "engine": "whisper_hf",
+      "repo": "dsfsi-anv/whisper-large-v3-turbo-anv-tsn",
+      "revision": "bd59c430d26a2f66433e570eeeac231c28436279",
+      "languages": [{ "code": "tsn", "label": "Setswana" }],
+      "size_mb": 3237,
+      "device": "cpu",
+      "license": "mit",
+      "gated": false,
+      "allow_patterns": [
+        "config.json",
+        "generation_config.json",
+        "model.safetensors",
+        "preprocessor_config.json",
+        "tokenizer_config.json",
+        "vocab.json",
+        "merges.txt",
+        "special_tokens_map.json",
+        "added_tokens.json",
+        "normalizer.json"
+      ],
+      "notes": "809M turbo fine-tune on African Next Voices Setswana by DSFSI. Best ungated Setswana option we found: 16.9 WER on the author eval split. MIT licence. Check the hackathon rules on ANV-trained checkpoints.",
+      "metrics": {
+        "params_m": 809,
+        "speed": "slow",
+        "speed_note": "relative class, not measured on this machine",
+        "wer": { "tsn": 16.88 },
+        "wer_set": "author eval split (1 epoch, 1000 steps)",
+        "wer_unmeasured": []
+      },
+      "source": "https://huggingface.co/dsfsi-anv/whisper-large-v3-turbo-anv-tsn"
+    },
+    {
+      "id": "sunflower-asr",
+      "name": "SunflowerASR 51 African languages",
+      "task": "asr",
+      "engine": "whisper_hf",
+      "repo": "Sunbird/SunflowerASR-51-african-languages",
+      "revision": "e6d9c9829807349a652f5a20cf3ae90a0351416a",
+      "languages": [
+        { "code": "tsn", "label": "Setswana" },
+        { "code": "swa", "label": "Swahili" },
+        { "code": "sot", "label": "Sesotho" },
+        { "code": "eng", "label": "English" },
+        { "code": "fra", "label": "French" }
+      ],
+      "size_mb": 6178,
+      "device": "gpu_recommended",
+      "license": "apache-2.0",
+      "gated": true,
+      "allow_patterns": [
+        "config.json",
+        "generation_config.json",
+        "model.safetensors",
+        "processor_config.json",
+        "tokenizer.json",
+        "tokenizer_config.json"
+      ],
+      "notes": "1.55B whisper-large-v3 adaptation, 51 languages (the 5 shown here are the subset this app exposes). Gated: accept the terms on Hugging Face and export HF_TOKEN before downloading. Language token IDs must be copied from the model card; they are not filled in here. Very slow on CPU.",
+      "metrics": {
+        "params_m": 1550,
+        "speed": "very slow",
+        "speed_note": "GPU recommended; expected minutes per audio minute on 4 CPU threads",
+        "wer": { "tsn": 11.6, "swa": 10.8, "sot": 15.2 },
+        "wer_set": "AfriVox-v2 (their macro average 22.7)",
+        "wer_alt": "SimbaBench Tswana 35.3, Swahili 24.6 - the spread is real, do not quote one number alone",
+        "wer_unmeasured": ["eng", "fra"]
+      },
+      "source": "https://huggingface.co/Sunbird/SunflowerASR-51-african-languages"
+    },
+    {
+      "id": "sauti-nemo",
+      "name": "Sauti NeMo TDT 0.6B · Swahili",
+      "task": "asr",
+      "engine": "nemo_asr",
+      "repo": "msingiai/sauti-nemo-tdt-0.6b",
+      "revision": "7d933dd0c3c24becbbbc5ec7f0b1a7ab897160ff",
+      "languages": [{ "code": "swa", "label": "Swahili" }],
+      "size_mb": 2509,
+      "device": "cpu",
+      "license": "cc-by-4.0",
+      "gated": true,
+      "allow_patterns": [
+        "*.nemo",
+        "model_config.yaml",
+        "LICENSE.txt",
+        "NOTICE.txt",
+        "evaluation.json"
+      ],
+      "notes": "Parakeet-family NeMo TDT model for Swahili, 0.6B. Gated: accept terms and export HF_TOKEN. Needs the optional NeMo install (uv sync --extra stretch); the app runs without it.",
+      "metrics": {
+        "params_m": 600,
+        "speed": "slow",
+        "speed_note": "relative class, not measured on this machine",
+        "wer": { "swa": 13.83 },
+        "wer_set": "MsingiAI technical report",
+        "wer_unmeasured": []
+      },
+      "source": "https://huggingface.co/msingiai/sauti-nemo-tdt-0.6b"
+    },
+    {
+      "id": "nllb-600m",
+      "name": "NLLB-200 distilled 600M (int8)",
+      "task": "translate",
+      "engine": "nllb_ct2",
+      "repo": "JustFrederik/nllb-200-distilled-600M-ct2-int8",
+      "revision": "302d78f00e6fdb50a1064059df7c392b735e9d05",
+      "languages": [
+        { "code": "tsn", "label": "Setswana" },
+        { "code": "swa", "label": "Swahili" },
+        { "code": "sot", "label": "Sesotho" },
+        { "code": "eng", "label": "English" },
+        { "code": "fra", "label": "French" },
+        { "code": "nld", "label": "Dutch" }
+      ],
+      "size_mb": 647,
+      "device": "cpu",
+      "license": "cc-by-nc-4.0",
+      "gated": false,
+      "allow_patterns": [
+        "config.json",
+        "model.bin",
+        "sentencepiece.bpe.model",
+        "shared_vocabulary.txt",
+        "special_tokens_map.json",
+        "tokenizer.json",
+        "tokenizer_config.json"
+      ],
+      "notes": "CTranslate2 int8 conversion of facebook/nllb-200-distilled-600M by JustFrederik (50k+ downloads). 647 MB on disk and roughly 700 MB RAM instead of 2.5 GB fp32, and it runs outside torch's allocator. Licence inherited from NLLB: non-commercial, so later commercial use needs a different model. Translation quality for tsn/eng is not published: have a speaker check the demo sentences.",
+      "metrics": {
+        "params_m": 600,
+        "speed": "fast",
+        "speed_note": "int8 on CPU, measured in phase 3",
+        "wer": {},
+        "wer_set": "n/a (translation)",
+        "wer_unmeasured": []
+      },
+      "source": "https://huggingface.co/JustFrederik/nllb-200-distilled-600M-ct2-int8"
+    }
+  ]
+}

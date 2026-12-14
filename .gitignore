@@ -1,0 +1,40 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Models + downloaded weights
+models/
+*.safetensors
+*.bin
+*.gguf
+*.onnx
+*.pt
+*.pth
+
+# Audio (never commit African Next Voices audio)
+*.wav
+*.mp3
+*.m4a
+*.flac
+*.ogg
+*.webm
+data/
+clips/
+eval_audio/
+
+# Secrets
+.env
+.env.*
+!.env.example
+hf_token*
+token.json
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Local logs
+*.log
