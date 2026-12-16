@@ -35,7 +35,7 @@ wheels = [
 ]
 
 [[package]]
-name = "afriscribe"
+name = "native-whisper"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [

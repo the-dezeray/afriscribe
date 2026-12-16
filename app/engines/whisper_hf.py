@@ -24,7 +24,23 @@ log = logging.getLogger(__name__)
 
 # Whisper's own language codes (2 letters). ISO-3 codes from the registry that
 # are not in here are either fine-tunes or need an explicit token_id.
-WHISPER_CODES = {"eng": "en", "fra": "fr", "nld": "nl", "swa": "sw"}
+# African languages present in Whisper's 99-language head:
+WHISPER_CODES = {
+    "eng": "en",
+    "fra": "fr",
+    "nld": "nl",
+    "swa": "sw",
+    "afr": "af",
+    "amh": "am",
+    "ara": "ar",
+    "hau": "ha",
+    "lin": "ln",
+    "mlg": "mg",
+    "por": "pt",
+    "sna": "sn",
+    "som": "so",
+    "yor": "yo",
+}
 
 
 class WhisperHFEngine:
@@ -46,7 +62,25 @@ class WhisperHFEngine:
 
         self.device = device
         self._dtype = torch.float16 if device.startswith("cuda") else torch.float32
-        self._processor = AutoProcessor.from_pretrained(model_dir, local_files_only=True)
+        try:
+            self._processor = AutoProcessor.from_pretrained(model_dir, local_files_only=True)
+        except Exception:
+            # Some community fine-tunes ship only processor_config.json with a
+            # nested feature_extractor block and no preprocessor_config.json.
+            import json
+            from pathlib import Path
+
+            from transformers import AutoTokenizer, WhisperFeatureExtractor, WhisperProcessor
+
+            cfg_path = Path(model_dir) / "processor_config.json"
+            if not cfg_path.is_file():
+                raise
+            raw_cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
+            fe_cfg = dict(raw_cfg.get("feature_extractor") or {})
+            fe_cfg.pop("feature_extractor_type", None)
+            feature_extractor = WhisperFeatureExtractor(**fe_cfg)
+            tokenizer = AutoTokenizer.from_pretrained(model_dir, local_files_only=True)
+            self._processor = WhisperProcessor(feature_extractor=feature_extractor, tokenizer=tokenizer)
         self._model = AutoModelForSpeechSeq2Seq.from_pretrained(
             model_dir,
             local_files_only=True,
@@ -94,7 +128,15 @@ class WhisperHFEngine:
 
             kwargs: dict = {"max_new_tokens": 440, "num_beams": 1}
             if language_token is not None:
-                kwargs["forced_decoder_ids"] = [[1, language_token]]
+                forced = [[1, language_token]]
+                tokenizer = self._processor.tokenizer
+                task_id = tokenizer.convert_tokens_to_ids("<|transcribe|>")
+                if task_id is not None and task_id != tokenizer.unk_token_id:
+                    forced.append([2, int(task_id)])
+                    no_ts_id = tokenizer.convert_tokens_to_ids("<|notimestamps|>")
+                    if no_ts_id is not None and no_ts_id != tokenizer.unk_token_id:
+                        forced.append([3, int(no_ts_id)])
+                kwargs["forced_decoder_ids"] = forced
             elif whisper_code:
                 kwargs["language"] = whisper_code
             # else: no token - the audio conditions the fine-tune. Forcing a

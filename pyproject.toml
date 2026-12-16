@@ -1,5 +1,5 @@
 [project]
-name = "afriscribe"
+name = "native-whisper"
 version = "0.1.0"
 description = "Offline African-language speech transcription and translation web app"
 readme = "README.md"
@@ -34,8 +34,3 @@ dev = ["pytest>=8,<9", "httpx>=0.27,<1"]
 
 [tool.uv]
 package = false
-
-[tool.pytest.ini_options]
-testpaths = ["tests"]
-pythonpath = ["."]
-addopts = "-q"

@@ -15,7 +15,83 @@ LANG_RE = re.compile(r"^[a-z]{2,3}$")
 ENGINES = {"whisper_hf": "asr", "nllb": "translate", "nllb_ct2": "translate", "nemo_asr": "asr"}
 TASKS = {"asr", "translate"}
 DEVICES = {"cpu", "gpu_recommended"}
-INSTALL_MARKER = ".afriscribe.json"
+INSTALL_MARKER = ".native-whisper.json"
+
+# Primary country card for each supported language. Kept in one place so the
+# country picker is easy to adjust without touching the frontend.
+COUNTRY_BY_LANG = {
+    "ach": {"name": "Uganda", "code": "ug"},
+    "aeb": {"name": "Tunisia", "code": "tn"},
+    "afr": {"name": "South Africa", "code": "za"},
+    "aka": {"name": "Ghana", "code": "gh"},
+    "amh": {"name": "Ethiopia", "code": "et"},
+    "ara": {"name": "Egypt", "code": "eg"},
+    "ary": {"name": "Morocco", "code": "ma"},
+    "arz": {"name": "Egypt", "code": "eg"},
+    "bam": {"name": "Mali", "code": "ml"},
+    "bem": {"name": "Zambia", "code": "zm"},
+    "dag": {"name": "Ghana", "code": "gh"},
+    "dga": {"name": "Ghana", "code": "gh"},
+    "dik": {"name": "South Sudan", "code": "ss"},
+    "dyu": {"name": "Côte d'Ivoire", "code": "ci"},
+    "eng": {"name": "United States", "code": "us"},
+    "ewe": {"name": "Ghana", "code": "gh"},
+    "fon": {"name": "Benin", "code": "bj"},
+    "fra": {"name": "Senegal", "code": "sn"},
+    "ful": {"name": "Nigeria", "code": "ng"},
+    "hau": {"name": "Nigeria", "code": "ng"},
+    "ibo": {"name": "Nigeria", "code": "ng"},
+    "kab": {"name": "Algeria", "code": "dz"},
+    "kam": {"name": "Kenya", "code": "ke"},
+    "kbp": {"name": "Togo", "code": "tg"},
+    "kea": {"name": "Cape Verde", "code": "cv"},
+    "kik": {"name": "Kenya", "code": "ke"},
+    "kin": {"name": "Rwanda", "code": "rw"},
+    "kln": {"name": "Kenya", "code": "ke"},
+    "kmb": {"name": "Angola", "code": "ao"},
+    "knc": {"name": "Nigeria", "code": "ng"},
+    "kon": {"name": "DR Congo", "code": "cd"},
+    "kpo": {"name": "Togo", "code": "tg"},
+    "kri": {"name": "Sierra Leone", "code": "sl"},
+    "lin": {"name": "DR Congo", "code": "cd"},
+    "lua": {"name": "DR Congo", "code": "cd"},
+    "lug": {"name": "Uganda", "code": "ug"},
+    "luo": {"name": "Kenya", "code": "ke"},
+    "mas": {"name": "Kenya", "code": "ke"},
+    "mlg": {"name": "Madagascar", "code": "mg"},
+    "mos": {"name": "Burkina Faso", "code": "bf"},
+    "nld": {"name": "Netherlands", "code": "nl"},
+    "nso": {"name": "South Africa", "code": "za"},
+    "nus": {"name": "South Sudan", "code": "ss"},
+    "nya": {"name": "Malawi", "code": "mw"},
+    "nyn": {"name": "Uganda", "code": "ug"},
+    "orm": {"name": "Ethiopia", "code": "et"},
+    "pcm": {"name": "Nigeria", "code": "ng"},
+    "por": {"name": "Angola", "code": "ao"},
+    "run": {"name": "Burundi", "code": "bi"},
+    "sag": {"name": "Central African Republic", "code": "cf"},
+    "sid": {"name": "Ethiopia", "code": "et"},
+    "sna": {"name": "Zimbabwe", "code": "zw"},
+    "sog": {"name": "Uganda", "code": "ug"},
+    "som": {"name": "Somalia", "code": "so"},
+    "sot": {"name": "Lesotho", "code": "ls"},
+    "ssw": {"name": "Eswatini", "code": "sz"},
+    "swa": {"name": "Tanzania", "code": "tz"},
+    "taq": {"name": "Mali", "code": "ml"},
+    "tir": {"name": "Ethiopia", "code": "et"},
+    "tsn": {"name": "Botswana", "code": "bw"},
+    "tso": {"name": "Mozambique", "code": "mz"},
+    "tum": {"name": "Malawi", "code": "mw"},
+    "twi": {"name": "Ghana", "code": "gh"},
+    "tzm": {"name": "Morocco", "code": "ma"},
+    "umb": {"name": "Angola", "code": "ao"},
+    "ven": {"name": "South Africa", "code": "za"},
+    "wal": {"name": "Ethiopia", "code": "et"},
+    "wol": {"name": "Senegal", "code": "sn"},
+    "xho": {"name": "South Africa", "code": "za"},
+    "yor": {"name": "Nigeria", "code": "ng"},
+    "zul": {"name": "South Africa", "code": "za"},
+}
 
 
 class RegistryError(ValueError):
@@ -78,7 +154,7 @@ class ModelSpec:
         return data.get("repo") == self.repo and data.get("revision") == self.revision
 
     def public(self, models_dir: Path) -> dict[str, Any]:
-        """Shape consumed by the web UI (see app/static/app.js)."""
+        """Shape consumed by the web UI and API clients."""
         return {
             "id": self.id,
             "name": self.name,
@@ -135,10 +211,19 @@ class Registry:
                 entry["tasks"].add(model.task)
                 if models_dir and model.is_installed(models_dir):
                     entry["installed"] += 1
-        return [
-            {**v, "tasks": sorted(v["tasks"])}
-            for v in sorted(buckets.values(), key=lambda v: v["label"].lower())
-        ]
+        fallback = {"name": "", "code": ""}
+        out = []
+        for v in sorted(buckets.values(), key=lambda v: v["label"].lower()):
+            country = COUNTRY_BY_LANG.get(v["code"], fallback)
+            out.append(
+                {
+                    **v,
+                    "tasks": sorted(v["tasks"]),
+                    "country": country["name"],
+                    "country_code": country["code"],
+                }
+            )
+        return out
 
 
 def _err(errors: list[str], model_id: str | None, message: str) -> None:

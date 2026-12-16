@@ -1,4 +1,4 @@
-"""FastAPI app: model management, transcription, and the single static page.
+"""FastAPI app: model management, transcription, and the exported web UI.
 
 Network is used only by the download endpoints. Transcription and translation
 read from ./models and never call out.
@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import Any
 
 import numpy as np
-from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
@@ -24,12 +24,12 @@ from starlette.concurrency import run_in_threadpool
 
 from . import __version__
 from . import audio as audio_mod
-from .config import REGISTRY_PATH, STATIC_DIR, models_dir as default_models_dir
+from .config import FRONTEND_OUT_DIR, REGISTRY_PATH, models_dir as default_models_dir
 from .downloads import DownloadManager, ModelBusy
 from .engines.hub import EngineHub
 from .registry import ModelSpec, Registry, load_registry
 
-log = logging.getLogger("afriscribe")
+log = logging.getLogger("native-whisper")
 
 MAX_UPLOAD_BYTES = 40 * 1024 * 1024
 SUFFIX_RE = re.compile(r"^\.[A-Za-z0-9]{1,8}$")
@@ -44,10 +44,11 @@ CONTENT_SUFFIX = {
 }
 
 PLACEHOLDER_HTML = """<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>Afriscribe</title></head>
+<html lang="en"><head><meta charset="utf-8"><title>Native Whisper</title></head>
 <body style="font-family:system-ui;padding:2rem">
-<h1>Afriscribe</h1>
-<p>The web UI has not been built yet (<code>app/static/index.html</code> is missing).
+<h1>Native Whisper</h1>
+<p>The web UI has not been built yet. Run <code>pnpm build</code> inside
+<code>frontend/</code> to generate <code>frontend/out</code>.
 The API is running at <a href="/docs">/docs</a>.</p>
 </body></html>"""
 
@@ -182,7 +183,7 @@ def create_app(
         yield
         engine_hub.unload_all()
 
-    app = FastAPI(title="Afriscribe", version=__version__, lifespan=lifespan)
+    app = FastAPI(title="Native Whisper", version=__version__, lifespan=lifespan)
     app.state.registry = reg
     app.state.models_dir = root
     app.state.hub = engine_hub
@@ -315,22 +316,78 @@ def create_app(
 
     # -- static page -------------------------------------------------------
 
-    STATIC_DIR.mkdir(parents=True, exist_ok=True)
-    app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
+    def _shell_response(route_path: str = ""):
+        """Serve the exported Next.js page when it has been built."""
+        page = (
+            FRONTEND_OUT_DIR / route_path / "index.html"
+            if route_path
+            else FRONTEND_OUT_DIR / "index.html"
+        )
+        if page.is_file():
+            return FileResponse(page)
+        return HTMLResponse(PLACEHOLDER_HTML, status_code=503)
 
     @app.get("/", include_in_schema=False)
     def index():
-        page = STATIC_DIR / "index.html"
-        if page.is_file():
-            return FileResponse(page)
-        return HTMLResponse(PLACEHOLDER_HTML)
+        return _shell_response()
+
+    for _path, _route in (
+        ("/transcribe", "transcribe"),
+        ("/translate", "translate"),
+        ("/settings", "settings"),
+    ):
+        app.add_api_route(
+            _path,
+            lambda _route=_route: _shell_response(_route),
+            methods=["GET"],
+            include_in_schema=False,
+        )
 
     @app.get("/favicon.ico", include_in_schema=False)
+    @app.get("/favicon.svg", include_in_schema=False)
     def favicon():
-        icon = STATIC_DIR / "favicon.svg"
+        icon = FRONTEND_OUT_DIR / "favicon.svg"
         if icon.is_file():
             return FileResponse(icon)
         return JSONResponse(status_code=204, content=None)
+
+    # Serve the rest of the static export (Next chunks, RSC payloads, etc.).
+    if FRONTEND_OUT_DIR.is_dir():
+        out_root = FRONTEND_OUT_DIR.resolve()
+
+        def _alias_export_file(raw_path: str) -> Path | None:
+            """Next's static export writes RSC segment files in directories such
+            as ``transcribe/__next.transcribe/__PAGE__.txt`` while the client
+            requests them flattened as ``transcribe/__next.transcribe.__PAGE__.txt``.
+            Resolve both shapes so client navigation/prefetch has no 404s."""
+            candidates = [raw_path]
+            parts = raw_path.split("/")
+            for index, segment in enumerate(parts):
+                match = re.match(r"^(__next\.[^.]+)\.(.+)$", segment)
+                if match:
+                    candidates.append(
+                        "/".join([*parts[:index], match.group(1), match.group(2)])
+                    )
+                    break
+            for candidate in candidates:
+                try:
+                    resolved = (out_root / candidate).resolve()
+                except OSError:
+                    continue
+                if (resolved == out_root or out_root in resolved.parents) and resolved.is_file():
+                    return resolved
+            return None
+
+        @app.middleware("http")
+        async def serve_export_aliases(request: Request, call_next):
+            raw_path = request.url.path.lstrip("/")
+            if raw_path.endswith(".txt") and "__next." in raw_path:
+                alias = _alias_export_file(raw_path)
+                if alias is not None:
+                    return FileResponse(alias)
+            return await call_next(request)
+
+        app.mount("/", StaticFiles(directory=str(FRONTEND_OUT_DIR), html=True), name="web")
 
     return app
 

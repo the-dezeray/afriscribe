@@ -8,10 +8,62 @@
       "repo": "openai/whisper-tiny",
       "revision": "169d4a4341b33bc18d8881c4b69c2e104e1cc0af",
       "languages": [
-        { "code": "eng", "label": "English" },
-        { "code": "fra", "label": "French" },
-        { "code": "nld", "label": "Dutch" },
-        { "code": "swa", "label": "Swahili" }
+        {
+          "code": "eng",
+          "label": "English"
+        },
+        {
+          "code": "fra",
+          "label": "French"
+        },
+        {
+          "code": "nld",
+          "label": "Dutch"
+        },
+        {
+          "code": "swa",
+          "label": "Swahili"
+        },
+        {
+          "code": "afr",
+          "label": "Afrikaans"
+        },
+        {
+          "code": "amh",
+          "label": "Amharic"
+        },
+        {
+          "code": "ara",
+          "label": "Arabic"
+        },
+        {
+          "code": "hau",
+          "label": "Hausa"
+        },
+        {
+          "code": "lin",
+          "label": "Lingala"
+        },
+        {
+          "code": "mlg",
+          "label": "Malagasy"
+        },
+        {
+          "code": "por",
+          "label": "Portuguese"
+        },
+        {
+          "code": "sna",
+          "label": "Shona"
+        },
+        {
+          "code": "som",
+          "label": "Somali"
+        },
+        {
+          "code": "yor",
+          "label": "Yoruba"
+        }
       ],
       "size_mb": 155,
       "device": "cpu",
@@ -30,14 +82,30 @@
         "added_tokens.json",
         "normalizer.json"
       ],
-      "notes": "39M params. Fastest option, but 100.9 WER on Swahili FLEURS. Good for checking the pipeline and for English/French/Dutch smoke tests.",
+      "notes": "39M params. Fastest option, but 100.9 WER on Swahili FLEURS. Also exposes the other African languages in Whisper's stock 99-language head (unmeasured here) for smoke tests; use dedicated fine-tunes for real work.",
       "metrics": {
         "params_m": 39,
         "speed": "fast",
         "speed_note": "relative class, not measured on this machine",
-        "wer": { "swa": 100.9 },
+        "wer": {
+          "swa": 100.9
+        },
         "wer_set": "FLEURS, Whisper paper Table 13",
-        "wer_unmeasured": ["eng", "fra", "nld"]
+        "wer_unmeasured": [
+          "eng",
+          "fra",
+          "nld",
+          "afr",
+          "amh",
+          "ara",
+          "hau",
+          "lin",
+          "mlg",
+          "por",
+          "sna",
+          "som",
+          "yor"
+        ]
       },
       "source": "https://huggingface.co/openai/whisper-tiny"
     },
@@ -49,10 +117,62 @@
       "repo": "openai/whisper-small",
       "revision": "973afd24965f72e36ca33b3055d56a652f456b4d",
       "languages": [
-        { "code": "eng", "label": "English" },
-        { "code": "fra", "label": "French" },
-        { "code": "nld", "label": "Dutch" },
-        { "code": "swa", "label": "Swahili" }
+        {
+          "code": "eng",
+          "label": "English"
+        },
+        {
+          "code": "fra",
+          "label": "French"
+        },
+        {
+          "code": "nld",
+          "label": "Dutch"
+        },
+        {
+          "code": "swa",
+          "label": "Swahili"
+        },
+        {
+          "code": "afr",
+          "label": "Afrikaans"
+        },
+        {
+          "code": "amh",
+          "label": "Amharic"
+        },
+        {
+          "code": "ara",
+          "label": "Arabic"
+        },
+        {
+          "code": "hau",
+          "label": "Hausa"
+        },
+        {
+          "code": "lin",
+          "label": "Lingala"
+        },
+        {
+          "code": "mlg",
+          "label": "Malagasy"
+        },
+        {
+          "code": "por",
+          "label": "Portuguese"
+        },
+        {
+          "code": "sna",
+          "label": "Shona"
+        },
+        {
+          "code": "som",
+          "label": "Somali"
+        },
+        {
+          "code": "yor",
+          "label": "Yoruba"
+        }
       ],
       "size_mb": 971,
       "device": "cpu",
@@ -71,14 +191,30 @@
         "added_tokens.json",
         "normalizer.json"
       ],
-      "notes": "244M params. The stock Swahili baseline: 73.7 WER on FLEURS, i.e. roughly three words in four wrong. Useful as the before in a comparison, not as a default. Cannot do Setswana or Sesotho at all.",
+      "notes": "244M params. The stock Swahili baseline: 73.7 WER on FLEURS. Also exposes the other African languages in Whisper's stock 99-language head (unmeasured here). Cannot do Setswana or Sesotho at all.",
       "metrics": {
         "params_m": 244,
         "speed": "medium",
         "speed_note": "relative class, not measured on this machine",
-        "wer": { "swa": 73.7 },
+        "wer": {
+          "swa": 73.7
+        },
         "wer_set": "FLEURS, Whisper paper Table 13",
-        "wer_unmeasured": ["eng", "fra", "nld"]
+        "wer_unmeasured": [
+          "eng",
+          "fra",
+          "nld",
+          "afr",
+          "amh",
+          "ara",
+          "hau",
+          "lin",
+          "mlg",
+          "por",
+          "sna",
+          "som",
+          "yor"
+        ]
       },
       "source": "https://huggingface.co/openai/whisper-small"
     },
@@ -89,7 +225,12 @@
       "engine": "whisper_hf",
       "repo": "misterkissi/whisper-small-setswana",
       "revision": "111431548ac79070bc07e607416b45c025d714dc",
-      "languages": [{ "code": "tsn", "label": "Setswana" }],
+      "languages": [
+        {
+          "code": "tsn",
+          "label": "Setswana"
+        }
+      ],
       "size_mb": 971,
       "device": "cpu",
       "license": "cc-by-nc-sa-4.0",
@@ -110,7 +251,9 @@
         "params_m": 244,
         "speed": "medium",
         "speed_note": "relative class, not measured on this machine",
-        "wer": { "tsn": 48.04 },
+        "wer": {
+          "tsn": 48.04
+        },
         "wer_set": "author eval split (5000 steps, test set undocumented)",
         "wer_unmeasured": []
       },
@@ -123,7 +266,12 @@
       "engine": "whisper_hf",
       "repo": "dsfsi-anv/whisper-large-v3-turbo-anv-tsn",
       "revision": "bd59c430d26a2f66433e570eeeac231c28436279",
-      "languages": [{ "code": "tsn", "label": "Setswana" }],
+      "languages": [
+        {
+          "code": "tsn",
+          "label": "Setswana"
+        }
+      ],
       "size_mb": 3237,
       "device": "cpu",
       "license": "mit",
@@ -145,7 +293,9 @@
         "params_m": 809,
         "speed": "slow",
         "speed_note": "relative class, not measured on this machine",
-        "wer": { "tsn": 16.88 },
+        "wer": {
+          "tsn": 16.88
+        },
         "wer_set": "author eval split (1 epoch, 1000 steps)",
         "wer_unmeasured": []
       },
@@ -159,11 +309,26 @@
       "repo": "Sunbird/SunflowerASR-51-african-languages",
       "revision": "e6d9c9829807349a652f5a20cf3ae90a0351416a",
       "languages": [
-        { "code": "tsn", "label": "Setswana" },
-        { "code": "swa", "label": "Swahili" },
-        { "code": "sot", "label": "Sesotho" },
-        { "code": "eng", "label": "English" },
-        { "code": "fra", "label": "French" }
+        {
+          "code": "tsn",
+          "label": "Setswana"
+        },
+        {
+          "code": "swa",
+          "label": "Swahili"
+        },
+        {
+          "code": "sot",
+          "label": "Sesotho"
+        },
+        {
+          "code": "eng",
+          "label": "English"
+        },
+        {
+          "code": "fra",
+          "label": "French"
+        }
       ],
       "size_mb": 6178,
       "device": "gpu_recommended",
@@ -182,10 +347,17 @@
         "params_m": 1550,
         "speed": "very slow",
         "speed_note": "GPU recommended; expected minutes per audio minute on 4 CPU threads",
-        "wer": { "tsn": 11.6, "swa": 10.8, "sot": 15.2 },
+        "wer": {
+          "tsn": 11.6,
+          "swa": 10.8,
+          "sot": 15.2
+        },
         "wer_set": "AfriVox-v2 (their macro average 22.7)",
         "wer_alt": "SimbaBench Tswana 35.3, Swahili 24.6 - the spread is real, do not quote one number alone",
-        "wer_unmeasured": ["eng", "fra"]
+        "wer_unmeasured": [
+          "eng",
+          "fra"
+        ]
       },
       "source": "https://huggingface.co/Sunbird/SunflowerASR-51-african-languages"
     },
@@ -196,7 +368,12 @@
       "engine": "nemo_asr",
       "repo": "msingiai/sauti-nemo-tdt-0.6b",
       "revision": "7d933dd0c3c24becbbbc5ec7f0b1a7ab897160ff",
-      "languages": [{ "code": "swa", "label": "Swahili" }],
+      "languages": [
+        {
+          "code": "swa",
+          "label": "Swahili"
+        }
+      ],
       "size_mb": 2509,
       "device": "cpu",
       "license": "cc-by-4.0",
@@ -213,7 +390,9 @@
         "params_m": 600,
         "speed": "slow",
         "speed_note": "relative class, not measured on this machine",
-        "wer": { "swa": 13.83 },
+        "wer": {
+          "swa": 13.83
+        },
         "wer_set": "MsingiAI technical report",
         "wer_unmeasured": []
       },
@@ -227,12 +406,238 @@
       "repo": "JustFrederik/nllb-200-distilled-600M-ct2-int8",
       "revision": "302d78f00e6fdb50a1064059df7c392b735e9d05",
       "languages": [
-        { "code": "tsn", "label": "Setswana" },
-        { "code": "swa", "label": "Swahili" },
-        { "code": "sot", "label": "Sesotho" },
-        { "code": "eng", "label": "English" },
-        { "code": "fra", "label": "French" },
-        { "code": "nld", "label": "Dutch" }
+        {
+          "code": "tsn",
+          "label": "Setswana"
+        },
+        {
+          "code": "swa",
+          "label": "Swahili"
+        },
+        {
+          "code": "sot",
+          "label": "Sesotho"
+        },
+        {
+          "code": "eng",
+          "label": "English"
+        },
+        {
+          "code": "fra",
+          "label": "French"
+        },
+        {
+          "code": "nld",
+          "label": "Dutch"
+        },
+        {
+          "code": "aeb",
+          "label": "Tunisian Arabic"
+        },
+        {
+          "code": "afr",
+          "label": "Afrikaans"
+        },
+        {
+          "code": "aka",
+          "label": "Akan"
+        },
+        {
+          "code": "amh",
+          "label": "Amharic"
+        },
+        {
+          "code": "ara",
+          "label": "Arabic"
+        },
+        {
+          "code": "ary",
+          "label": "Moroccan Arabic"
+        },
+        {
+          "code": "arz",
+          "label": "Egyptian Arabic"
+        },
+        {
+          "code": "bam",
+          "label": "Bambara"
+        },
+        {
+          "code": "bem",
+          "label": "Bemba"
+        },
+        {
+          "code": "dik",
+          "label": "Dinka"
+        },
+        {
+          "code": "dyu",
+          "label": "Dyula"
+        },
+        {
+          "code": "ewe",
+          "label": "Ewe"
+        },
+        {
+          "code": "fon",
+          "label": "Fon"
+        },
+        {
+          "code": "ful",
+          "label": "Fulfulde"
+        },
+        {
+          "code": "hau",
+          "label": "Hausa"
+        },
+        {
+          "code": "ibo",
+          "label": "Igbo"
+        },
+        {
+          "code": "kab",
+          "label": "Kabyle"
+        },
+        {
+          "code": "kam",
+          "label": "Kamba"
+        },
+        {
+          "code": "kbp",
+          "label": "Kabiyè"
+        },
+        {
+          "code": "kea",
+          "label": "Kabuverdianu"
+        },
+        {
+          "code": "kik",
+          "label": "Kikuyu"
+        },
+        {
+          "code": "kin",
+          "label": "Kinyarwanda"
+        },
+        {
+          "code": "kmb",
+          "label": "Kimbundu"
+        },
+        {
+          "code": "knc",
+          "label": "Kanuri"
+        },
+        {
+          "code": "kon",
+          "label": "Kikongo"
+        },
+        {
+          "code": "lin",
+          "label": "Lingala"
+        },
+        {
+          "code": "lua",
+          "label": "Luba-Kasai"
+        },
+        {
+          "code": "lug",
+          "label": "Luganda"
+        },
+        {
+          "code": "luo",
+          "label": "Luo"
+        },
+        {
+          "code": "mlg",
+          "label": "Malagasy"
+        },
+        {
+          "code": "mos",
+          "label": "Mossi"
+        },
+        {
+          "code": "nso",
+          "label": "Sepedi"
+        },
+        {
+          "code": "nus",
+          "label": "Nuer"
+        },
+        {
+          "code": "nya",
+          "label": "Chichewa (Nyanja)"
+        },
+        {
+          "code": "orm",
+          "label": "Oromo"
+        },
+        {
+          "code": "por",
+          "label": "Portuguese"
+        },
+        {
+          "code": "run",
+          "label": "Kirundi"
+        },
+        {
+          "code": "sag",
+          "label": "Sango"
+        },
+        {
+          "code": "sna",
+          "label": "Shona"
+        },
+        {
+          "code": "som",
+          "label": "Somali"
+        },
+        {
+          "code": "ssw",
+          "label": "Swati"
+        },
+        {
+          "code": "taq",
+          "label": "Tamasheq"
+        },
+        {
+          "code": "tir",
+          "label": "Tigrinya"
+        },
+        {
+          "code": "tso",
+          "label": "Xitsonga"
+        },
+        {
+          "code": "tum",
+          "label": "Tumbuka"
+        },
+        {
+          "code": "twi",
+          "label": "Twi"
+        },
+        {
+          "code": "tzm",
+          "label": "Central Atlas Tamazight"
+        },
+        {
+          "code": "umb",
+          "label": "Umbundu"
+        },
+        {
+          "code": "wol",
+          "label": "Wolof"
+        },
+        {
+          "code": "xho",
+          "label": "Xhosa"
+        },
+        {
+          "code": "yor",
+          "label": "Yoruba"
+        },
+        {
+          "code": "zul",
+          "label": "Zulu"
+        }
       ],
       "size_mb": 647,
       "device": "cpu",
@@ -247,7 +652,7 @@
         "tokenizer.json",
         "tokenizer_config.json"
       ],
-      "notes": "CTranslate2 int8 conversion of facebook/nllb-200-distilled-600M by JustFrederik (50k+ downloads). 647 MB on disk and roughly 700 MB RAM instead of 2.5 GB fp32, and it runs outside torch's allocator. Licence inherited from NLLB: non-commercial, so later commercial use needs a different model. Translation quality for tsn/eng is not published: have a speaker check the demo sentences.",
+      "notes": "CTranslate2 int8 conversion of facebook/nllb-200-distilled-600M by JustFrederik (50k+ downloads). 647 MB on disk and roughly 700 MB RAM instead of 2.5 GB fp32. Exposes 58 languages in this index, including 54 African languages and lingua francas. Licence inherited from NLLB: non-commercial, so later commercial use needs a different model. Per-language translation quality is not published; have a speaker check demo sentences.",
       "metrics": {
         "params_m": 600,
         "speed": "fast",
@@ -257,6 +662,1959 @@
         "wer_unmeasured": []
       },
       "source": "https://huggingface.co/JustFrederik/nllb-200-distilled-600M-ct2-int8"
+    },
+    {
+      "id": "whisper-large-v3-turbo",
+      "name": "Whisper large-v3-turbo (stock)",
+      "task": "asr",
+      "engine": "whisper_hf",
+      "repo": "openai/whisper-large-v3-turbo",
+      "revision": "41f01f3fe87f28c78e2fbf8b568835947dd65ed9",
+      "languages": [
+        {
+          "code": "eng",
+          "label": "English"
+        },
+        {
+          "code": "fra",
+          "label": "French"
+        },
+        {
+          "code": "nld",
+          "label": "Dutch"
+        },
+        {
+          "code": "swa",
+          "label": "Swahili"
+        },
+        {
+          "code": "afr",
+          "label": "Afrikaans"
+        },
+        {
+          "code": "amh",
+          "label": "Amharic"
+        },
+        {
+          "code": "ara",
+          "label": "Arabic"
+        },
+        {
+          "code": "hau",
+          "label": "Hausa"
+        },
+        {
+          "code": "lin",
+          "label": "Lingala"
+        },
+        {
+          "code": "mlg",
+          "label": "Malagasy"
+        },
+        {
+          "code": "por",
+          "label": "Portuguese"
+        },
+        {
+          "code": "sna",
+          "label": "Shona"
+        },
+        {
+          "code": "som",
+          "label": "Somali"
+        },
+        {
+          "code": "yor",
+          "label": "Yoruba"
+        }
+      ],
+      "size_mb": 1622,
+      "device": "cpu",
+      "license": "mit",
+      "gated": false,
+      "allow_patterns": [
+        "config.json",
+        "generation_config.json",
+        "preprocessor_config.json",
+        "processor_config.json",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "vocab.json",
+        "merges.txt",
+        "special_tokens_map.json",
+        "added_tokens.json",
+        "normalizer.json",
+        "model.safetensors"
+      ],
+      "notes": "OpenAI 809M turbo checkpoint (MIT, ungated). Stock 99-language head includes Afrikaans, Amharic, Arabic, Hausa, Lingala, Malagasy, Portuguese, Shona, Somali, Swahili and Yoruba. Dedicated fine-tunes below are stronger for most African languages, but this is a solid general fallback.",
+      "metrics": {
+        "params_m": 809,
+        "speed": "slow",
+        "speed_note": "relative class, not measured on this machine",
+        "wer": {},
+        "wer_set": "",
+        "wer_unmeasured": [
+          "eng",
+          "fra",
+          "nld",
+          "swa",
+          "afr",
+          "amh",
+          "ara",
+          "hau",
+          "lin",
+          "mlg",
+          "por",
+          "sna",
+          "som",
+          "yor"
+        ]
+      },
+      "source": "https://huggingface.co/openai/whisper-large-v3-turbo"
+    },
+    {
+      "id": "paza-whisper-turbo",
+      "name": "Paza Whisper turbo · Kenyan languages (Microsoft)",
+      "task": "asr",
+      "engine": "whisper_hf",
+      "repo": "microsoft/paza-whisper-large-v3-turbo",
+      "revision": "8a0bd24795b298b2f3678fcd8129c0a1c2b4ee22",
+      "languages": [
+        {
+          "code": "swa",
+          "label": "Swahili"
+        },
+        {
+          "code": "kik",
+          "label": "Kikuyu"
+        },
+        {
+          "code": "luo",
+          "label": "Luo"
+        },
+        {
+          "code": "kln",
+          "label": "Kalenjin"
+        },
+        {
+          "code": "mas",
+          "label": "Maasai"
+        },
+        {
+          "code": "som",
+          "label": "Somali"
+        }
+      ],
+      "size_mb": 3238,
+      "device": "cpu",
+      "license": "mit",
+      "gated": false,
+      "allow_patterns": [
+        "config.json",
+        "generation_config.json",
+        "preprocessor_config.json",
+        "processor_config.json",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "vocab.json",
+        "merges.txt",
+        "special_tokens_map.json",
+        "added_tokens.json",
+        "normalizer.json",
+        "model.safetensors"
+      ],
+      "notes": "Microsoft fine-tune of whisper-large-v3-turbo for Swahili, Kalenjin, Kikuyu, Luo, Maasai and Somali. Adds language tokens <|kik|>, <|luo|>, <|som|>, <|mas|>, <|kln|> and keeps the base Whisper tokenizer. MIT licence.",
+      "metrics": {
+        "params_m": 809,
+        "speed": "slow",
+        "speed_note": "relative class, not measured on this machine",
+        "wer": {},
+        "wer_set": "n/a (benchmark figures are charts in the model card)",
+        "wer_unmeasured": [
+          "swa",
+          "kik",
+          "luo",
+          "kln",
+          "mas",
+          "som"
+        ]
+      },
+      "source": "https://huggingface.co/microsoft/paza-whisper-large-v3-turbo"
+    },
+    {
+      "id": "waxal-ach",
+      "name": "Whisper small · Acholi (WAXAL)",
+      "task": "asr",
+      "engine": "whisper_hf",
+      "repo": "waxal-benchmarking/whisper-small-waxal-ach",
+      "revision": "ba07f4ef8dd28ad19eb732f604d0a4cf957ab896",
+      "languages": [
+        {
+          "code": "ach",
+          "label": "Acholi"
+        }
+      ],
+      "size_mb": 971,
+      "device": "cpu",
+      "license": "cc-by-4.0",
+      "gated": false,
+      "allow_patterns": [
+        "config.json",
+        "generation_config.json",
+        "preprocessor_config.json",
+        "processor_config.json",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "vocab.json",
+        "merges.txt",
+        "special_tokens_map.json",
+        "added_tokens.json",
+        "normalizer.json",
+        "model.safetensors"
+      ],
+      "notes": "WAXALNet Whisper-small fine-tune (244M) for Acholi from the WAXAL conversational-speech corpus; 42.3% WER / 19.2% CER on the filtered WAXAL test set.",
+      "metrics": {
+        "params_m": 244,
+        "speed": "medium",
+        "speed_note": "relative class, not measured on this machine",
+        "wer": {
+          "ach": 42.3
+        },
+        "wer_set": "WAXAL test set (filtered, duration >= 1.5s)",
+        "wer_unmeasured": [],
+        "cer": {
+          "ach": 19.2
+        }
+      },
+      "source": "https://huggingface.co/waxal-benchmarking/whisper-small-waxal-ach"
+    },
+    {
+      "id": "waxal-aka",
+      "name": "Whisper small · Akan (WAXAL)",
+      "task": "asr",
+      "engine": "whisper_hf",
+      "repo": "waxal-benchmarking/whisper-small-waxal-aka",
+      "revision": "87bb2b1bb9c4cb55bf0f9ca72c9cee801886b81a",
+      "languages": [
+        {
+          "code": "aka",
+          "label": "Akan"
+        }
+      ],
+      "size_mb": 971,
+      "device": "cpu",
+      "license": "cc-by-4.0",
+      "gated": false,
+      "allow_patterns": [
+        "config.json",
+        "generation_config.json",
+        "preprocessor_config.json",
+        "processor_config.json",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "vocab.json",
+        "merges.txt",
+        "special_tokens_map.json",
+        "added_tokens.json",
+        "normalizer.json",
+        "model.safetensors"
+      ],
+      "notes": "WAXALNet Whisper-small fine-tune (244M) for Akan from the WAXAL conversational-speech corpus; 31.7% WER / 11.3% CER on the filtered WAXAL test set.",
+      "metrics": {
+        "params_m": 244,
+        "speed": "medium",
+        "speed_note": "relative class, not measured on this machine",
+        "wer": {
+          "aka": 31.7
+        },
+        "wer_set": "WAXAL test set (filtered, duration >= 1.5s)",
+        "wer_unmeasured": [],
+        "cer": {
+          "aka": 11.3
+        }
+      },
+      "source": "https://huggingface.co/waxal-benchmarking/whisper-small-waxal-aka"
+    },
+    {
+      "id": "waxal-amh",
+      "name": "Whisper small · Amharic (WAXAL)",
+      "task": "asr",
+      "engine": "whisper_hf",
+      "repo": "waxal-benchmarking/whisper-small-waxal-amh",
+      "revision": "85d7689c81b78441033920d840f12ac662eaacfb",
+      "languages": [
+        {
+          "code": "amh",
+          "label": "Amharic"
+        }
+      ],
+      "size_mb": 971,
+      "device": "cpu",
+      "license": "cc-by-4.0",
+      "gated": false,
+      "allow_patterns": [
+        "config.json",
+        "generation_config.json",
+        "preprocessor_config.json",
+        "processor_config.json",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "vocab.json",
+        "merges.txt",
+        "special_tokens_map.json",
+        "added_tokens.json",
+        "normalizer.json",
+        "model.safetensors"
+      ],
+      "notes": "WAXALNet Whisper-small fine-tune (244M) for Amharic from the WAXAL conversational-speech corpus; 33.6% WER / 12.9% CER on the filtered WAXAL test set.",
+      "metrics": {
+        "params_m": 244,
+        "speed": "medium",
+        "speed_note": "relative class, not measured on this machine",
+        "wer": {
+          "amh": 33.6
+        },
+        "wer_set": "WAXAL test set (filtered, duration >= 1.5s)",
+        "wer_unmeasured": [],
+        "cer": {
+          "amh": 12.9
+        }
+      },
+      "source": "https://huggingface.co/waxal-benchmarking/whisper-small-waxal-amh"
+    },
+    {
+      "id": "waxal-dag",
+      "name": "Whisper small · Dagbani (WAXAL)",
+      "task": "asr",
+      "engine": "whisper_hf",
+      "repo": "waxal-benchmarking/whisper-small-waxal-dag",
+      "revision": "a167545b352fe55f83914893506cf69addd6b7ba",
+      "languages": [
+        {
+          "code": "dag",
+          "label": "Dagbani"
+        }
+      ],
+      "size_mb": 971,
+      "device": "cpu",
+      "license": "cc-by-4.0",
+      "gated": false,
+      "allow_patterns": [
+        "config.json",
+        "generation_config.json",
+        "preprocessor_config.json",
+        "processor_config.json",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "vocab.json",
+        "merges.txt",
+        "special_tokens_map.json",
+        "added_tokens.json",
+        "normalizer.json",
+        "model.safetensors"
+      ],
+      "notes": "WAXALNet Whisper-small fine-tune (244M) for Dagbani from the WAXAL conversational-speech corpus; 34.0% WER / 11.9% CER on the filtered WAXAL test set.",
+      "metrics": {
+        "params_m": 244,
+        "speed": "medium",
+        "speed_note": "relative class, not measured on this machine",
+        "wer": {
+          "dag": 34.0
+        },
+        "wer_set": "WAXAL test set (filtered, duration >= 1.5s)",
+        "wer_unmeasured": [],
+        "cer": {
+          "dag": 11.9
+        }
+      },
+      "source": "https://huggingface.co/waxal-benchmarking/whisper-small-waxal-dag"
+    },
+    {
+      "id": "waxal-dga",
+      "name": "Whisper small · Dagaare (WAXAL)",
+      "task": "asr",
+      "engine": "whisper_hf",
+      "repo": "waxal-benchmarking/whisper-small-waxal-dga",
+      "revision": "d97f76df7f18070fb39ed15ee554b82c5f12ce58",
+      "languages": [
+        {
+          "code": "dga",
+          "label": "Dagaare"
+        }
+      ],
+      "size_mb": 971,
+      "device": "cpu",
+      "license": "cc-by-4.0",
+      "gated": false,
+      "allow_patterns": [
+        "config.json",
+        "generation_config.json",
+        "preprocessor_config.json",
+        "processor_config.json",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "vocab.json",
+        "merges.txt",
+        "special_tokens_map.json",
+        "added_tokens.json",
+        "normalizer.json",
+        "model.safetensors"
+      ],
+      "notes": "WAXALNet Whisper-small fine-tune (244M) for Dagaare from the WAXAL conversational-speech corpus; 34.0% WER / 14.3% CER on the filtered WAXAL test set.",
+      "metrics": {
+        "params_m": 244,
+        "speed": "medium",
+        "speed_note": "relative class, not measured on this machine",
+        "wer": {
+          "dga": 34.0
+        },
+        "wer_set": "WAXAL test set (filtered, duration >= 1.5s)",
+        "wer_unmeasured": [],
+        "cer": {
+          "dga": 14.3
+        }
+      },
+      "source": "https://huggingface.co/waxal-benchmarking/whisper-small-waxal-dga"
+    },
+    {
+      "id": "waxal-ewe",
+      "name": "Whisper small · Ewe (WAXAL)",
+      "task": "asr",
+      "engine": "whisper_hf",
+      "repo": "waxal-benchmarking/whisper-small-waxal-ewe",
+      "revision": "8f509564223ca2842bba864422f669e7eaaa3b23",
+      "languages": [
+        {
+          "code": "ewe",
+          "label": "Ewe"
+        }
+      ],
+      "size_mb": 971,
+      "device": "cpu",
+      "license": "cc-by-4.0",
+      "gated": false,
+      "allow_patterns": [
+        "config.json",
+        "generation_config.json",
+        "preprocessor_config.json",
+        "processor_config.json",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "vocab.json",
+        "merges.txt",
+        "special_tokens_map.json",
+        "added_tokens.json",
+        "normalizer.json",
+        "model.safetensors"
+      ],
+      "notes": "WAXALNet Whisper-small fine-tune (244M) for Ewe from the WAXAL conversational-speech corpus; 32.3% WER / 10.6% CER on the filtered WAXAL test set.",
+      "metrics": {
+        "params_m": 244,
+        "speed": "medium",
+        "speed_note": "relative class, not measured on this machine",
+        "wer": {
+          "ewe": 32.3
+        },
+        "wer_set": "WAXAL test set (filtered, duration >= 1.5s)",
+        "wer_unmeasured": [],
+        "cer": {
+          "ewe": 10.6
+        }
+      },
+      "source": "https://huggingface.co/waxal-benchmarking/whisper-small-waxal-ewe"
+    },
+    {
+      "id": "waxal-ful",
+      "name": "Whisper small · Fulfulde (WAXAL)",
+      "task": "asr",
+      "engine": "whisper_hf",
+      "repo": "waxal-benchmarking/whisper-small-waxal-ful",
+      "revision": "cc9e998fbd68ee5137e2cca37c70d52e5d297ce2",
+      "languages": [
+        {
+          "code": "ful",
+          "label": "Fulfulde"
+        }
+      ],
+      "size_mb": 971,
+      "device": "cpu",
+      "license": "cc-by-4.0",
+      "gated": false,
+      "allow_patterns": [
+        "config.json",
+        "generation_config.json",
+        "preprocessor_config.json",
+        "processor_config.json",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "vocab.json",
+        "merges.txt",
+        "special_tokens_map.json",
+        "added_tokens.json",
+        "normalizer.json",
+        "model.safetensors"
+      ],
+      "notes": "WAXALNet Whisper-small fine-tune (244M) for Fulfulde from the WAXAL conversational-speech corpus; 42.6% WER / 12.0% CER on the filtered WAXAL test set.",
+      "metrics": {
+        "params_m": 244,
+        "speed": "medium",
+        "speed_note": "relative class, not measured on this machine",
+        "wer": {
+          "ful": 42.6
+        },
+        "wer_set": "WAXAL test set (filtered, duration >= 1.5s)",
+        "wer_unmeasured": [],
+        "cer": {
+          "ful": 12.0
+        }
+      },
+      "source": "https://huggingface.co/waxal-benchmarking/whisper-small-waxal-ful"
+    },
+    {
+      "id": "waxal-kpo",
+      "name": "Whisper small · Kposo (WAXAL)",
+      "task": "asr",
+      "engine": "whisper_hf",
+      "repo": "waxal-benchmarking/whisper-small-waxal-kpo",
+      "revision": "2cb75d7d6308edf3eaf7b9319c5880232ad356e9",
+      "languages": [
+        {
+          "code": "kpo",
+          "label": "Kposo"
+        }
+      ],
+      "size_mb": 971,
+      "device": "cpu",
+      "license": "cc-by-4.0",
+      "gated": false,
+      "allow_patterns": [
+        "config.json",
+        "generation_config.json",
+        "preprocessor_config.json",
+        "processor_config.json",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "vocab.json",
+        "merges.txt",
+        "special_tokens_map.json",
+        "added_tokens.json",
+        "normalizer.json",
+        "model.safetensors"
+      ],
+      "notes": "WAXALNet Whisper-small fine-tune (244M) for Kposo from the WAXAL conversational-speech corpus; 77.5% WER / 26.5% CER on the filtered WAXAL test set.",
+      "metrics": {
+        "params_m": 244,
+        "speed": "medium",
+        "speed_note": "relative class, not measured on this machine",
+        "wer": {
+          "kpo": 77.5
+        },
+        "wer_set": "WAXAL test set (filtered, duration >= 1.5s)",
+        "wer_unmeasured": [],
+        "cer": {
+          "kpo": 26.5
+        }
+      },
+      "source": "https://huggingface.co/waxal-benchmarking/whisper-small-waxal-kpo"
+    },
+    {
+      "id": "waxal-lin",
+      "name": "Whisper small · Lingala (WAXAL)",
+      "task": "asr",
+      "engine": "whisper_hf",
+      "repo": "waxal-benchmarking/whisper-small-waxal-lin",
+      "revision": "20a756f24a71e0633d15d762f8167b2203dc17d3",
+      "languages": [
+        {
+          "code": "lin",
+          "label": "Lingala"
+        }
+      ],
+      "size_mb": 971,
+      "device": "cpu",
+      "license": "cc-by-4.0",
+      "gated": false,
+      "allow_patterns": [
+        "config.json",
+        "generation_config.json",
+        "preprocessor_config.json",
+        "processor_config.json",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "vocab.json",
+        "merges.txt",
+        "special_tokens_map.json",
+        "added_tokens.json",
+        "normalizer.json",
+        "model.safetensors"
+      ],
+      "notes": "WAXALNet Whisper-small fine-tune (244M) for Lingala from the WAXAL conversational-speech corpus; 42.7% WER / 21.7% CER on the filtered WAXAL test set.",
+      "metrics": {
+        "params_m": 244,
+        "speed": "medium",
+        "speed_note": "relative class, not measured on this machine",
+        "wer": {
+          "lin": 42.7
+        },
+        "wer_set": "WAXAL test set (filtered, duration >= 1.5s)",
+        "wer_unmeasured": [],
+        "cer": {
+          "lin": 21.7
+        }
+      },
+      "source": "https://huggingface.co/waxal-benchmarking/whisper-small-waxal-lin"
+    },
+    {
+      "id": "waxal-lug",
+      "name": "Whisper small · Luganda (WAXAL)",
+      "task": "asr",
+      "engine": "whisper_hf",
+      "repo": "waxal-benchmarking/whisper-small-waxal-lug",
+      "revision": "b4f600dde54125614498e460e1d4ca312454d0bb",
+      "languages": [
+        {
+          "code": "lug",
+          "label": "Luganda"
+        }
+      ],
+      "size_mb": 971,
+      "device": "cpu",
+      "license": "cc-by-4.0",
+      "gated": false,
+      "allow_patterns": [
+        "config.json",
+        "generation_config.json",
+        "preprocessor_config.json",
+        "processor_config.json",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "vocab.json",
+        "merges.txt",
+        "special_tokens_map.json",
+        "added_tokens.json",
+        "normalizer.json",
+        "model.safetensors"
+      ],
+      "notes": "WAXALNet Whisper-small fine-tune (244M) for Luganda from the WAXAL conversational-speech corpus; 21.6% WER / 5.5% CER on the filtered WAXAL test set.",
+      "metrics": {
+        "params_m": 244,
+        "speed": "medium",
+        "speed_note": "relative class, not measured on this machine",
+        "wer": {
+          "lug": 21.6
+        },
+        "wer_set": "WAXAL test set (filtered, duration >= 1.5s)",
+        "wer_unmeasured": [],
+        "cer": {
+          "lug": 5.5
+        }
+      },
+      "source": "https://huggingface.co/waxal-benchmarking/whisper-small-waxal-lug"
+    },
+    {
+      "id": "waxal-mas",
+      "name": "Whisper small · Maasai (WAXAL)",
+      "task": "asr",
+      "engine": "whisper_hf",
+      "repo": "waxal-benchmarking/whisper-small-waxal-mas",
+      "revision": "8c9151883dd91e34eb52d2e4078e41b59ad9777c",
+      "languages": [
+        {
+          "code": "mas",
+          "label": "Maasai"
+        }
+      ],
+      "size_mb": 971,
+      "device": "cpu",
+      "license": "cc-by-4.0",
+      "gated": false,
+      "allow_patterns": [
+        "config.json",
+        "generation_config.json",
+        "preprocessor_config.json",
+        "processor_config.json",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "vocab.json",
+        "merges.txt",
+        "special_tokens_map.json",
+        "added_tokens.json",
+        "normalizer.json",
+        "model.safetensors"
+      ],
+      "notes": "WAXALNet Whisper-small fine-tune (244M) for Maasai from the WAXAL conversational-speech corpus; 75.5% WER / 36.5% CER on the filtered WAXAL test set.",
+      "metrics": {
+        "params_m": 244,
+        "speed": "medium",
+        "speed_note": "relative class, not measured on this machine",
+        "wer": {
+          "mas": 75.5
+        },
+        "wer_set": "WAXAL test set (filtered, duration >= 1.5s)",
+        "wer_unmeasured": [],
+        "cer": {
+          "mas": 36.5
+        }
+      },
+      "source": "https://huggingface.co/waxal-benchmarking/whisper-small-waxal-mas"
+    },
+    {
+      "id": "waxal-mlg",
+      "name": "Whisper small · Malagasy (WAXAL)",
+      "task": "asr",
+      "engine": "whisper_hf",
+      "repo": "waxal-benchmarking/whisper-small-waxal-mlg",
+      "revision": "39ad9a7960aede42cbcc26d2a03800c103558446",
+      "languages": [
+        {
+          "code": "mlg",
+          "label": "Malagasy"
+        }
+      ],
+      "size_mb": 971,
+      "device": "cpu",
+      "license": "cc-by-4.0",
+      "gated": false,
+      "allow_patterns": [
+        "config.json",
+        "generation_config.json",
+        "preprocessor_config.json",
+        "processor_config.json",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "vocab.json",
+        "merges.txt",
+        "special_tokens_map.json",
+        "added_tokens.json",
+        "normalizer.json",
+        "model.safetensors"
+      ],
+      "notes": "WAXALNet Whisper-small fine-tune (244M) for Malagasy from the WAXAL conversational-speech corpus; 13.1% WER / 3.5% CER on the filtered WAXAL test set.",
+      "metrics": {
+        "params_m": 244,
+        "speed": "medium",
+        "speed_note": "relative class, not measured on this machine",
+        "wer": {
+          "mlg": 13.1
+        },
+        "wer_set": "WAXAL test set (filtered, duration >= 1.5s)",
+        "wer_unmeasured": [],
+        "cer": {
+          "mlg": 3.5
+        }
+      },
+      "source": "https://huggingface.co/waxal-benchmarking/whisper-small-waxal-mlg"
+    },
+    {
+      "id": "waxal-nyn",
+      "name": "Whisper small · Runyankore (WAXAL)",
+      "task": "asr",
+      "engine": "whisper_hf",
+      "repo": "waxal-benchmarking/whisper-small-waxal-nyn",
+      "revision": "8fb04a5cf6ea1145235d35be856f150270c5fa20",
+      "languages": [
+        {
+          "code": "nyn",
+          "label": "Runyankore"
+        }
+      ],
+      "size_mb": 971,
+      "device": "cpu",
+      "license": "cc-by-4.0",
+      "gated": false,
+      "allow_patterns": [
+        "config.json",
+        "generation_config.json",
+        "preprocessor_config.json",
+        "processor_config.json",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "vocab.json",
+        "merges.txt",
+        "special_tokens_map.json",
+        "added_tokens.json",
+        "normalizer.json",
+        "model.safetensors"
+      ],
+      "notes": "WAXALNet Whisper-small fine-tune (244M) for Runyankore from the WAXAL conversational-speech corpus; 44.7% WER / 16.7% CER on the filtered WAXAL test set.",
+      "metrics": {
+        "params_m": 244,
+        "speed": "medium",
+        "speed_note": "relative class, not measured on this machine",
+        "wer": {
+          "nyn": 44.7
+        },
+        "wer_set": "WAXAL test set (filtered, duration >= 1.5s)",
+        "wer_unmeasured": [],
+        "cer": {
+          "nyn": 16.7
+        }
+      },
+      "source": "https://huggingface.co/waxal-benchmarking/whisper-small-waxal-nyn"
+    },
+    {
+      "id": "waxal-orm",
+      "name": "Whisper small · Oromo (WAXAL)",
+      "task": "asr",
+      "engine": "whisper_hf",
+      "repo": "waxal-benchmarking/whisper-small-waxal-orm",
+      "revision": "4aadb21470ca69183f299fc3fe507e9281ac71e0",
+      "languages": [
+        {
+          "code": "orm",
+          "label": "Oromo"
+        }
+      ],
+      "size_mb": 971,
+      "device": "cpu",
+      "license": "cc-by-4.0",
+      "gated": false,
+      "allow_patterns": [
+        "config.json",
+        "generation_config.json",
+        "preprocessor_config.json",
+        "processor_config.json",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "vocab.json",
+        "merges.txt",
+        "special_tokens_map.json",
+        "added_tokens.json",
+        "normalizer.json",
+        "model.safetensors"
+      ],
+      "notes": "WAXALNet Whisper-small fine-tune (244M) for Oromo from the WAXAL conversational-speech corpus; 25.2% WER / 6.8% CER on the filtered WAXAL test set.",
+      "metrics": {
+        "params_m": 244,
+        "speed": "medium",
+        "speed_note": "relative class, not measured on this machine",
+        "wer": {
+          "orm": 25.2
+        },
+        "wer_set": "WAXAL test set (filtered, duration >= 1.5s)",
+        "wer_unmeasured": [],
+        "cer": {
+          "orm": 6.8
+        }
+      },
+      "source": "https://huggingface.co/waxal-benchmarking/whisper-small-waxal-orm"
+    },
+    {
+      "id": "waxal-sid",
+      "name": "Whisper small · Sidama (WAXAL)",
+      "task": "asr",
+      "engine": "whisper_hf",
+      "repo": "waxal-benchmarking/whisper-small-waxal-sid",
+      "revision": "da806b2689eaf8d714f6f6830c6e6e4843ab20d0",
+      "languages": [
+        {
+          "code": "sid",
+          "label": "Sidama"
+        }
+      ],
+      "size_mb": 971,
+      "device": "cpu",
+      "license": "cc-by-4.0",
+      "gated": false,
+      "allow_patterns": [
+        "config.json",
+        "generation_config.json",
+        "preprocessor_config.json",
+        "processor_config.json",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "vocab.json",
+        "merges.txt",
+        "special_tokens_map.json",
+        "added_tokens.json",
+        "normalizer.json",
+        "model.safetensors"
+      ],
+      "notes": "WAXALNet Whisper-small fine-tune (244M) for Sidama from the WAXAL conversational-speech corpus; 30.1% WER / 7.6% CER on the filtered WAXAL test set.",
+      "metrics": {
+        "params_m": 244,
+        "speed": "medium",
+        "speed_note": "relative class, not measured on this machine",
+        "wer": {
+          "sid": 30.1
+        },
+        "wer_set": "WAXAL test set (filtered, duration >= 1.5s)",
+        "wer_unmeasured": [],
+        "cer": {
+          "sid": 7.6
+        }
+      },
+      "source": "https://huggingface.co/waxal-benchmarking/whisper-small-waxal-sid"
+    },
+    {
+      "id": "waxal-sna",
+      "name": "Whisper small · Shona (WAXAL)",
+      "task": "asr",
+      "engine": "whisper_hf",
+      "repo": "waxal-benchmarking/whisper-small-waxal-sna",
+      "revision": "46f25ce94e5b138d79519f8be15751942b43c042",
+      "languages": [
+        {
+          "code": "sna",
+          "label": "Shona"
+        }
+      ],
+      "size_mb": 971,
+      "device": "cpu",
+      "license": "cc-by-4.0",
+      "gated": false,
+      "allow_patterns": [
+        "config.json",
+        "generation_config.json",
+        "preprocessor_config.json",
+        "processor_config.json",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "vocab.json",
+        "merges.txt",
+        "special_tokens_map.json",
+        "added_tokens.json",
+        "normalizer.json",
+        "model.safetensors"
+      ],
+      "notes": "WAXALNet Whisper-small fine-tune (244M) for Shona from the WAXAL conversational-speech corpus; 26.9% WER / 5.1% CER on the filtered WAXAL test set.",
+      "metrics": {
+        "params_m": 244,
+        "speed": "medium",
+        "speed_note": "relative class, not measured on this machine",
+        "wer": {
+          "sna": 26.9
+        },
+        "wer_set": "WAXAL test set (filtered, duration >= 1.5s)",
+        "wer_unmeasured": [],
+        "cer": {
+          "sna": 5.1
+        }
+      },
+      "source": "https://huggingface.co/waxal-benchmarking/whisper-small-waxal-sna"
+    },
+    {
+      "id": "waxal-sog",
+      "name": "Whisper small · Soga (WAXAL)",
+      "task": "asr",
+      "engine": "whisper_hf",
+      "repo": "waxal-benchmarking/whisper-small-waxal-sog",
+      "revision": "b4eb378760996331aac3cdf9b47799ced20443d0",
+      "languages": [
+        {
+          "code": "sog",
+          "label": "Soga"
+        }
+      ],
+      "size_mb": 971,
+      "device": "cpu",
+      "license": "cc-by-4.0",
+      "gated": false,
+      "allow_patterns": [
+        "config.json",
+        "generation_config.json",
+        "preprocessor_config.json",
+        "processor_config.json",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "vocab.json",
+        "merges.txt",
+        "special_tokens_map.json",
+        "added_tokens.json",
+        "normalizer.json",
+        "model.safetensors"
+      ],
+      "notes": "WAXALNet Whisper-small fine-tune (244M) for Soga from the WAXAL conversational-speech corpus; 57.1% WER / 16.6% CER on the filtered WAXAL test set.",
+      "metrics": {
+        "params_m": 244,
+        "speed": "medium",
+        "speed_note": "relative class, not measured on this machine",
+        "wer": {
+          "sog": 57.1
+        },
+        "wer_set": "WAXAL test set (filtered, duration >= 1.5s)",
+        "wer_unmeasured": [],
+        "cer": {
+          "sog": 16.6
+        }
+      },
+      "source": "https://huggingface.co/waxal-benchmarking/whisper-small-waxal-sog"
+    },
+    {
+      "id": "waxal-tir",
+      "name": "Whisper small · Tigrinya (WAXAL)",
+      "task": "asr",
+      "engine": "whisper_hf",
+      "repo": "waxal-benchmarking/whisper-small-waxal-tir",
+      "revision": "83993f091373d25ffe06619b70f6988dca556647",
+      "languages": [
+        {
+          "code": "tir",
+          "label": "Tigrinya"
+        }
+      ],
+      "size_mb": 971,
+      "device": "cpu",
+      "license": "cc-by-4.0",
+      "gated": false,
+      "allow_patterns": [
+        "config.json",
+        "generation_config.json",
+        "preprocessor_config.json",
+        "processor_config.json",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "vocab.json",
+        "merges.txt",
+        "special_tokens_map.json",
+        "added_tokens.json",
+        "normalizer.json",
+        "model.safetensors"
+      ],
+      "notes": "WAXALNet Whisper-small fine-tune (244M) for Tigrinya from the WAXAL conversational-speech corpus; 53.5% WER / 38.7% CER on the filtered WAXAL test set.",
+      "metrics": {
+        "params_m": 244,
+        "speed": "medium",
+        "speed_note": "relative class, not measured on this machine",
+        "wer": {
+          "tir": 53.5
+        },
+        "wer_set": "WAXAL test set (filtered, duration >= 1.5s)",
+        "wer_unmeasured": [],
+        "cer": {
+          "tir": 38.7
+        }
+      },
+      "source": "https://huggingface.co/waxal-benchmarking/whisper-small-waxal-tir"
+    },
+    {
+      "id": "waxal-wal",
+      "name": "Whisper small · Wolaytta (WAXAL)",
+      "task": "asr",
+      "engine": "whisper_hf",
+      "repo": "waxal-benchmarking/whisper-small-waxal-wal",
+      "revision": "b3b3ab60701c62bd28b0079f25c2f91716f62296",
+      "languages": [
+        {
+          "code": "wal",
+          "label": "Wolaytta"
+        }
+      ],
+      "size_mb": 971,
+      "device": "cpu",
+      "license": "cc-by-4.0",
+      "gated": false,
+      "allow_patterns": [
+        "config.json",
+        "generation_config.json",
+        "preprocessor_config.json",
+        "processor_config.json",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "vocab.json",
+        "merges.txt",
+        "special_tokens_map.json",
+        "added_tokens.json",
+        "normalizer.json",
+        "model.safetensors"
+      ],
+      "notes": "WAXALNet Whisper-small fine-tune (244M) for Wolaytta from the WAXAL conversational-speech corpus; 39.5% WER / 13.2% CER on the filtered WAXAL test set.",
+      "metrics": {
+        "params_m": 244,
+        "speed": "medium",
+        "speed_note": "relative class, not measured on this machine",
+        "wer": {
+          "wal": 39.5
+        },
+        "wer_set": "WAXAL test set (filtered, duration >= 1.5s)",
+        "wer_unmeasured": [],
+        "cer": {
+          "wal": 13.2
+        }
+      },
+      "source": "https://huggingface.co/waxal-benchmarking/whisper-small-waxal-wal"
+    },
+    {
+      "id": "whisper-small-hau",
+      "name": "Whisper small · Hausa (CLEAR-Global)",
+      "task": "asr",
+      "engine": "whisper_hf",
+      "repo": "CLEAR-Global/whisper-small-clearglobal-hausa-asr-1.0.0",
+      "revision": "287455a8ff93f285eb51d16c2f2c042e060d84fb",
+      "languages": [
+        {
+          "code": "hau",
+          "label": "Hausa"
+        }
+      ],
+      "size_mb": 969,
+      "device": "cpu",
+      "license": "cc-by-sa-4.0",
+      "gated": false,
+      "allow_patterns": [
+        "config.json",
+        "generation_config.json",
+        "preprocessor_config.json",
+        "processor_config.json",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "vocab.json",
+        "merges.txt",
+        "special_tokens_map.json",
+        "added_tokens.json",
+        "normalizer.json",
+        "model.safetensors"
+      ],
+      "notes": "Hausa Whisper-small fine-tune trained on the TWB Voice 1.0 approved Hausa subset. Card reports 2.23% WER on that same dataset; expect higher error on other domains and accents.",
+      "metrics": {
+        "params_m": 244,
+        "speed": "medium",
+        "speed_note": "relative class, not measured on this machine",
+        "wer": {
+          "hau": 2.23
+        },
+        "wer_set": "TWB Voice 1.0 approved Hausa subset (author card)",
+        "wer_unmeasured": []
+      },
+      "source": "https://huggingface.co/CLEAR-Global/whisper-small-clearglobal-hausa-asr-1.0.0"
+    },
+    {
+      "id": "whisper-small-yor",
+      "name": "Whisper small · Yoruba (LyngualLabs)",
+      "task": "asr",
+      "engine": "whisper_hf",
+      "repo": "LyngualLabs/whisper-small-yoruba",
+      "revision": "ac05aac79a0a6fa522f75055a6af1523eb7952b6",
+      "languages": [
+        {
+          "code": "yor",
+          "label": "Yoruba"
+        }
+      ],
+      "size_mb": 969,
+      "device": "cpu",
+      "license": "apache-2.0",
+      "gated": false,
+      "allow_patterns": [
+        "config.json",
+        "generation_config.json",
+        "preprocessor_config.json",
+        "processor_config.json",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "vocab.json",
+        "merges.txt",
+        "special_tokens_map.json",
+        "added_tokens.json",
+        "normalizer.json",
+        "model.safetensors"
+      ],
+      "notes": "Yoruba-English code-switched Whisper-small fine-tune. Card reports 20.76% test WER; best on clear, near-field audio.",
+      "metrics": {
+        "params_m": 244,
+        "speed": "medium",
+        "speed_note": "relative class, not measured on this machine",
+        "wer": {
+          "yor": 20.76
+        },
+        "wer_set": "Yoruba-English code-switched test set (author card)",
+        "wer_unmeasured": []
+      },
+      "source": "https://huggingface.co/LyngualLabs/whisper-small-yoruba"
+    },
+    {
+      "id": "whisper-large-v3-ibo",
+      "name": "Whisper large-v3 · Igbo",
+      "task": "asr",
+      "engine": "whisper_hf",
+      "repo": "abasseyfresh/whisper-large-v3-igbo",
+      "revision": "224973dfbd38ad7ffa5a47a44eb673f4e0dac783",
+      "languages": [
+        {
+          "code": "ibo",
+          "label": "Igbo"
+        }
+      ],
+      "size_mb": 3091,
+      "device": "cpu",
+      "license": "apache-2.0",
+      "gated": false,
+      "allow_patterns": [
+        "config.json",
+        "generation_config.json",
+        "preprocessor_config.json",
+        "processor_config.json",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "vocab.json",
+        "merges.txt",
+        "special_tokens_map.json",
+        "added_tokens.json",
+        "normalizer.json",
+        "model.safetensors"
+      ],
+      "notes": "3.1 GB Whisper large-v3 fine-tune trained on NaijaVoices Igbo data. Card reports 51.26% validation WER; still rough, but the strongest open Igbo Whisper checkpoint in this index.",
+      "metrics": {
+        "params_m": 1550,
+        "speed": "slow",
+        "speed_note": "relative class, not measured on this machine",
+        "wer": {
+          "ibo": 51.26
+        },
+        "wer_set": "NaijaVoices validation split (author card)",
+        "wer_unmeasured": []
+      },
+      "source": "https://huggingface.co/abasseyfresh/whisper-large-v3-igbo"
+    },
+    {
+      "id": "whisper-medium-pcm",
+      "name": "Whisper medium · Nigerian Pidgin (Obum)",
+      "task": "asr",
+      "engine": "whisper_hf",
+      "repo": "Mansa-Labs/obum-whisper-medium-nigerian-pidgin",
+      "revision": "a111adbc2488aa928762db869a74739d75a938ba",
+      "languages": [
+        {
+          "code": "pcm",
+          "label": "Nigerian Pidgin"
+        }
+      ],
+      "size_mb": 3059,
+      "device": "cpu",
+      "license": "cc-by-4.0",
+      "gated": false,
+      "allow_patterns": [
+        "config.json",
+        "generation_config.json",
+        "preprocessor_config.json",
+        "processor_config.json",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "vocab.json",
+        "merges.txt",
+        "special_tokens_map.json",
+        "added_tokens.json",
+        "normalizer.json",
+        "model.safetensors"
+      ],
+      "notes": "LoRA-merged Whisper-medium trained on about 10 hours of read Nigerian Pidgin. Card reports 19.76% normalized WER on the 892-sample test set; trained for read speech, so noisy/code-switched audio will be harder.",
+      "metrics": {
+        "params_m": 769,
+        "speed": "slow",
+        "speed_note": "relative class, not measured on this machine",
+        "wer": {
+          "pcm": 19.76
+        },
+        "wer_set": "asr-nigerian-pidgin test set (892 samples, normalized, author report)",
+        "wer_unmeasured": []
+      },
+      "source": "https://huggingface.co/Mansa-Labs/obum-whisper-medium-nigerian-pidgin"
+    },
+    {
+      "id": "whisper-turbo-zul",
+      "name": "Whisper turbo · Zulu (DSFSI)",
+      "task": "asr",
+      "engine": "whisper_hf",
+      "repo": "dsfsi-anv/whisper-large-v3-turbo-anv-zul",
+      "revision": "45ca90eca9c5e7b64510a59408b75ba4e5e7b713",
+      "languages": [
+        {
+          "code": "zul",
+          "label": "Zulu"
+        }
+      ],
+      "size_mb": 3237,
+      "device": "cpu",
+      "license": "mit",
+      "gated": false,
+      "allow_patterns": [
+        "config.json",
+        "generation_config.json",
+        "preprocessor_config.json",
+        "processor_config.json",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "vocab.json",
+        "merges.txt",
+        "special_tokens_map.json",
+        "added_tokens.json",
+        "normalizer.json",
+        "model.safetensors"
+      ],
+      "notes": "DSFSI African Next Voices Zulu fine-tune of whisper-large-v3-turbo. Card reports 21.76% validation WER. MIT weights; trained on ANV data so check hackathon/commercial terms.",
+      "metrics": {
+        "params_m": 809,
+        "speed": "slow",
+        "speed_note": "relative class, not measured on this machine",
+        "wer": {
+          "zul": 21.76
+        },
+        "wer_set": "dsfsi-anv/za-african-next-voices validation split",
+        "wer_unmeasured": []
+      },
+      "source": "https://huggingface.co/dsfsi-anv/whisper-large-v3-turbo-anv-zul"
+    },
+    {
+      "id": "whisper-turbo-sot",
+      "name": "Whisper turbo · Sesotho (DSFSI)",
+      "task": "asr",
+      "engine": "whisper_hf",
+      "repo": "dsfsi-anv/whisper-large-v3-turbo-anv-sot",
+      "revision": "5413ff7b73fd9701831392e18385d90296560a58",
+      "languages": [
+        {
+          "code": "sot",
+          "label": "Sesotho"
+        }
+      ],
+      "size_mb": 3237,
+      "device": "cpu",
+      "license": "mit",
+      "gated": false,
+      "allow_patterns": [
+        "config.json",
+        "generation_config.json",
+        "preprocessor_config.json",
+        "processor_config.json",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "vocab.json",
+        "merges.txt",
+        "special_tokens_map.json",
+        "added_tokens.json",
+        "normalizer.json",
+        "model.safetensors"
+      ],
+      "notes": "DSFSI African Next Voices Sesotho fine-tune of whisper-large-v3-turbo. Card reports 19.22% validation WER. MIT weights; trained on ANV data so check hackathon/commercial terms.",
+      "metrics": {
+        "params_m": 809,
+        "speed": "slow",
+        "speed_note": "relative class, not measured on this machine",
+        "wer": {
+          "sot": 19.22
+        },
+        "wer_set": "dsfsi-anv/za-african-next-voices validation split",
+        "wer_unmeasured": []
+      },
+      "source": "https://huggingface.co/dsfsi-anv/whisper-large-v3-turbo-anv-sot"
+    },
+    {
+      "id": "whisper-turbo-ven",
+      "name": "Whisper turbo · Tshivenda (DSFSI)",
+      "task": "asr",
+      "engine": "whisper_hf",
+      "repo": "dsfsi-anv/whisper-large-v3-turbo-anv-ven",
+      "revision": "b93a537e7ad05a0a670ecf3df7e7eff04990639e",
+      "languages": [
+        {
+          "code": "ven",
+          "label": "Tshivenda"
+        }
+      ],
+      "size_mb": 3237,
+      "device": "cpu",
+      "license": "mit",
+      "gated": false,
+      "allow_patterns": [
+        "config.json",
+        "generation_config.json",
+        "preprocessor_config.json",
+        "processor_config.json",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "vocab.json",
+        "merges.txt",
+        "special_tokens_map.json",
+        "added_tokens.json",
+        "normalizer.json",
+        "model.safetensors"
+      ],
+      "notes": "DSFSI African Next Voices Tshivenda fine-tune of whisper-large-v3-turbo. Card reports 20.27% validation WER. MIT weights; trained on ANV data so check hackathon/commercial terms.",
+      "metrics": {
+        "params_m": 809,
+        "speed": "slow",
+        "speed_note": "relative class, not measured on this machine",
+        "wer": {
+          "ven": 20.27
+        },
+        "wer_set": "dsfsi-anv/za-african-next-voices validation split",
+        "wer_unmeasured": []
+      },
+      "source": "https://huggingface.co/dsfsi-anv/whisper-large-v3-turbo-anv-ven"
+    },
+    {
+      "id": "whisper-turbo-tso",
+      "name": "Whisper turbo · Xitsonga (DSFSI)",
+      "task": "asr",
+      "engine": "whisper_hf",
+      "repo": "dsfsi-anv/whisper-large-v3-turbo-anv-tso",
+      "revision": "e24387e1183e8a0caa779840677252c317e6a30a",
+      "languages": [
+        {
+          "code": "tso",
+          "label": "Xitsonga"
+        }
+      ],
+      "size_mb": 3237,
+      "device": "cpu",
+      "license": "mit",
+      "gated": false,
+      "allow_patterns": [
+        "config.json",
+        "generation_config.json",
+        "preprocessor_config.json",
+        "processor_config.json",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "vocab.json",
+        "merges.txt",
+        "special_tokens_map.json",
+        "added_tokens.json",
+        "normalizer.json",
+        "model.safetensors"
+      ],
+      "notes": "DSFSI African Next Voices Xitsonga fine-tune of whisper-large-v3-turbo. Card reports 13.46% validation WER. MIT weights; trained on ANV data so check hackathon/commercial terms.",
+      "metrics": {
+        "params_m": 809,
+        "speed": "slow",
+        "speed_note": "relative class, not measured on this machine",
+        "wer": {
+          "tso": 13.46
+        },
+        "wer_set": "dsfsi-anv/za-african-next-voices validation split",
+        "wer_unmeasured": []
+      },
+      "source": "https://huggingface.co/dsfsi-anv/whisper-large-v3-turbo-anv-tso"
+    },
+    {
+      "id": "whisper-small-xho",
+      "name": "Whisper small · isiXhosa (TheirStory)",
+      "task": "asr",
+      "engine": "whisper_hf",
+      "repo": "TheirStory/whisper-small-xhosa",
+      "revision": "a882096f77c378e64dd5bc2d8644da0f77f4f0de",
+      "languages": [
+        {
+          "code": "xho",
+          "label": "Xhosa"
+        }
+      ],
+      "size_mb": 969,
+      "device": "cpu",
+      "license": "apache-2.0",
+      "gated": false,
+      "allow_patterns": [
+        "config.json",
+        "generation_config.json",
+        "preprocessor_config.json",
+        "processor_config.json",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "vocab.json",
+        "merges.txt",
+        "special_tokens_map.json",
+        "added_tokens.json",
+        "normalizer.json",
+        "model.safetensors"
+      ],
+      "notes": "Whisper-small fine-tune trained on the NCHLT isiXhosa corpus (~56 hours). Card reports 29.73% WER.",
+      "metrics": {
+        "params_m": 244,
+        "speed": "medium",
+        "speed_note": "relative class, not measured on this machine",
+        "wer": {
+          "xho": 29.73
+        },
+        "wer_set": "NCHLT isiXhosa evaluation (author card)",
+        "wer_unmeasured": []
+      },
+      "source": "https://huggingface.co/TheirStory/whisper-small-xhosa"
+    },
+    {
+      "id": "buzzasr-nso",
+      "name": "Whisper large-v3 · Sepedi (BuzzASR)",
+      "task": "asr",
+      "engine": "whisper_hf",
+      "repo": "BuzzASR/northern-sotho",
+      "revision": "db533bb16cb6f19f3e3aaeff9bf8f53c7f808a91",
+      "languages": [
+        {
+          "code": "nso",
+          "label": "Sepedi"
+        }
+      ],
+      "size_mb": 3070,
+      "device": "cpu",
+      "license": "mit",
+      "gated": false,
+      "allow_patterns": [
+        "config.json",
+        "generation_config.json",
+        "preprocessor_config.json",
+        "processor_config.json",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "vocab.json",
+        "merges.txt",
+        "special_tokens_map.json",
+        "added_tokens.json",
+        "normalizer.json",
+        "model.safetensors"
+      ],
+      "notes": "BuzzASR monolingual Whisper large-v3 fine-tune with a native per-language tokenizer replacement. The language/task prompt is baked into the checkpoint, so it runs without a language token. Normalized FLEURS WER 29.4%.",
+      "metrics": {
+        "params_m": 1550,
+        "speed": "slow",
+        "speed_note": "relative class, not measured on this machine",
+        "wer": {
+          "nso": 29.4
+        },
+        "wer_set": "FLEURS normalized WER (BuzzASR)",
+        "wer_unmeasured": []
+      },
+      "source": "https://huggingface.co/BuzzASR/northern-sotho"
+    },
+    {
+      "id": "buzzasr-nya",
+      "name": "Whisper large-v3 · Chichewa / Nyanja (BuzzASR)",
+      "task": "asr",
+      "engine": "whisper_hf",
+      "repo": "BuzzASR/nyanja",
+      "revision": "85e38780ba621b56c3b9f0e8709fee5451e46bbc",
+      "languages": [
+        {
+          "code": "nya",
+          "label": "Chichewa (Nyanja)"
+        }
+      ],
+      "size_mb": 3093,
+      "device": "cpu",
+      "license": "mit",
+      "gated": false,
+      "allow_patterns": [
+        "config.json",
+        "generation_config.json",
+        "preprocessor_config.json",
+        "processor_config.json",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "vocab.json",
+        "merges.txt",
+        "special_tokens_map.json",
+        "added_tokens.json",
+        "normalizer.json",
+        "model.safetensors"
+      ],
+      "notes": "BuzzASR monolingual Whisper large-v3 fine-tune for Chichewa/Nyanja with a native per-language tokenizer replacement. Prompt is baked in, so no language token is needed. Normalized FLEURS WER 40.68%.",
+      "metrics": {
+        "params_m": 1550,
+        "speed": "slow",
+        "speed_note": "relative class, not measured on this machine",
+        "wer": {
+          "nya": 40.68
+        },
+        "wer_set": "FLEURS normalized WER (BuzzASR)",
+        "wer_unmeasured": []
+      },
+      "source": "https://huggingface.co/BuzzASR/nyanja"
+    },
+    {
+      "id": "whisper-small-kin",
+      "name": "Whisper small · Kinyarwanda (Digital Umuganda)",
+      "task": "asr",
+      "engine": "whisper_hf",
+      "repo": "DigitalUmuganda/whisper_small_kinyarwanda",
+      "revision": "e29a6667dc1dad18ae9c2177492cd0022c6e5ad5",
+      "languages": [
+        {
+          "code": "kin",
+          "label": "Kinyarwanda",
+          "token_id": 50318
+        }
+      ],
+      "size_mb": 969,
+      "device": "cpu",
+      "license": "cc-by-4.0",
+      "gated": false,
+      "allow_patterns": [
+        "config.json",
+        "generation_config.json",
+        "preprocessor_config.json",
+        "processor_config.json",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "vocab.json",
+        "merges.txt",
+        "special_tokens_map.json",
+        "added_tokens.json",
+        "normalizer.json",
+        "pytorch_model.bin"
+      ],
+      "notes": "Fine-tuned on Common Voice Kinyarwanda on top of the Swahili language token; card reports 24 WER. Uses the Swahili decoder language token (token_id 50318).",
+      "metrics": {
+        "params_m": 244,
+        "speed": "medium",
+        "speed_note": "relative class, not measured on this machine",
+        "wer": {
+          "kin": 24.0
+        },
+        "wer_set": "Common Voice Kinyarwanda (author card)",
+        "wer_unmeasured": []
+      },
+      "source": "https://huggingface.co/DigitalUmuganda/whisper_small_kinyarwanda"
+    },
+    {
+      "id": "whisper-small-wol",
+      "name": "Whisper small · Wolof (M9and2M)",
+      "task": "asr",
+      "engine": "whisper_hf",
+      "repo": "M9and2M/whisper-small-wolof",
+      "revision": "8cc20b3c6e77ecb490210103d3b4fd0b85c3d1d8",
+      "languages": [
+        {
+          "code": "wol",
+          "label": "Wolof"
+        }
+      ],
+      "size_mb": 969,
+      "device": "cpu",
+      "license": "mit",
+      "gated": false,
+      "allow_patterns": [
+        "config.json",
+        "generation_config.json",
+        "preprocessor_config.json",
+        "processor_config.json",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "vocab.json",
+        "merges.txt",
+        "special_tokens_map.json",
+        "added_tokens.json",
+        "normalizer.json",
+        "model.safetensors"
+      ],
+      "notes": "Whisper-small fine-tune trained on a 57-hour Wolof ASR collection. Card reports 0.17 WER on a held-out 10-hour test set.",
+      "metrics": {
+        "params_m": 244,
+        "speed": "medium",
+        "speed_note": "relative class, not measured on this machine",
+        "wer": {
+          "wol": 17.0
+        },
+        "wer_set": "author held-out test set (10 hours)",
+        "wer_unmeasured": []
+      },
+      "source": "https://huggingface.co/M9and2M/whisper-small-wolof"
+    },
+    {
+      "id": "whisper-small-bam",
+      "name": "Whisper small · Bambara (Kis)",
+      "task": "asr",
+      "engine": "whisper_hf",
+      "repo": "kalilouisangare/whisper-small-bambara-v2-kis",
+      "revision": "44b8810c97eddf2f494c41f1e528ad197ac5ce38",
+      "languages": [
+        {
+          "code": "bam",
+          "label": "Bambara",
+          "token_id": 51865
+        }
+      ],
+      "size_mb": 973,
+      "device": "cpu",
+      "license": "cc-by-4.0",
+      "gated": false,
+      "allow_patterns": [
+        "config.json",
+        "generation_config.json",
+        "preprocessor_config.json",
+        "processor_config.json",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "vocab.json",
+        "merges.txt",
+        "special_tokens_map.json",
+        "added_tokens.json",
+        "normalizer.json",
+        "model.safetensors"
+      ],
+      "notes": "Whisper-small fine-tune trained on 24,738 Bambara clips from RobotsMali/bam-asr-early. Adds a <|bm|> token (token_id 51865); card reports 43.70% WER on the full test set.",
+      "metrics": {
+        "params_m": 244,
+        "speed": "medium",
+        "speed_note": "relative class, not measured on this machine",
+        "wer": {
+          "bam": 43.7
+        },
+        "wer_set": "RobotsMali/bam-asr-early full test set (author card)",
+        "wer_unmeasured": []
+      },
+      "source": "https://huggingface.co/kalilouisangare/whisper-small-bambara-v2-kis"
+    },
+    {
+      "id": "whisper-small-bem",
+      "name": "Whisper small · Bemba",
+      "task": "asr",
+      "engine": "whisper_hf",
+      "repo": "ymoslem/whisper-small-bemba-v1",
+      "revision": "ddea70e4bb69e386d6051c7693da31b2e5411590",
+      "languages": [
+        {
+          "code": "bem",
+          "label": "Bemba"
+        }
+      ],
+      "size_mb": 973,
+      "device": "cpu",
+      "license": "apache-2.0",
+      "gated": false,
+      "allow_patterns": [
+        "config.json",
+        "generation_config.json",
+        "preprocessor_config.json",
+        "processor_config.json",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "vocab.json",
+        "merges.txt",
+        "special_tokens_map.json",
+        "added_tokens.json",
+        "normalizer.json",
+        "model.safetensors"
+      ],
+      "notes": "Whisper-small fine-tune for Bemba. Card reports 36.18% validation WER.",
+      "metrics": {
+        "params_m": 244,
+        "speed": "medium",
+        "speed_note": "relative class, not measured on this machine",
+        "wer": {
+          "bem": 36.18
+        },
+        "wer_set": "author validation split",
+        "wer_unmeasured": []
+      },
+      "source": "https://huggingface.co/ymoslem/whisper-small-bemba-v1"
+    },
+    {
+      "id": "whisper-small-umb",
+      "name": "Whisper small · Umbundu (community)",
+      "task": "asr",
+      "engine": "whisper_hf",
+      "repo": "misterkissi/whisper-small-umbundu",
+      "revision": "c33725a22b8f263954e82490d75e4d6454c9cbc5",
+      "languages": [
+        {
+          "code": "umb",
+          "label": "Umbundu"
+        }
+      ],
+      "size_mb": 971,
+      "device": "cpu",
+      "license": "cc-by-nc-sa-4.0",
+      "gated": false,
+      "allow_patterns": [
+        "config.json",
+        "generation_config.json",
+        "preprocessor_config.json",
+        "processor_config.json",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "vocab.json",
+        "merges.txt",
+        "special_tokens_map.json",
+        "added_tokens.json",
+        "normalizer.json",
+        "model.safetensors"
+      ],
+      "notes": "Community Whisper-small fine-tune for Umbundu; non-commercial share-alike licence. Card reports 59.81% WER on an undocumented eval split.",
+      "metrics": {
+        "params_m": 244,
+        "speed": "medium",
+        "speed_note": "relative class, not measured on this machine",
+        "wer": {
+          "umb": 59.81
+        },
+        "wer_set": "author eval split (undocumented)",
+        "wer_unmeasured": []
+      },
+      "source": "https://huggingface.co/misterkissi/whisper-small-umbundu"
+    },
+    {
+      "id": "whisper-small-kri",
+      "name": "Whisper small · Krio",
+      "task": "asr",
+      "engine": "whisper_hf",
+      "repo": "evanmazor/whisper-small-krio",
+      "revision": "9a7ad0e232a4b1fedb92e05852156d6917e8cb7d",
+      "languages": [
+        {
+          "code": "kri",
+          "label": "Krio"
+        }
+      ],
+      "size_mb": 969,
+      "device": "cpu",
+      "license": "apache-2.0",
+      "gated": false,
+      "allow_patterns": [
+        "config.json",
+        "generation_config.json",
+        "preprocessor_config.json",
+        "processor_config.json",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "vocab.json",
+        "merges.txt",
+        "special_tokens_map.json",
+        "added_tokens.json",
+        "normalizer.json",
+        "model.safetensors"
+      ],
+      "notes": "Community Whisper-small fine-tune for Krio (Sierra Leone). Card logs an eval_wer of 71.16%.",
+      "metrics": {
+        "params_m": 244,
+        "speed": "medium",
+        "speed_note": "relative class, not measured on this machine",
+        "wer": {
+          "kri": 71.16
+        },
+        "wer_set": "author eval_wer metric",
+        "wer_unmeasured": []
+      },
+      "source": "https://huggingface.co/evanmazor/whisper-small-krio"
+    },
+    {
+      "id": "whisper-small-kab",
+      "name": "Whisper small · Kabyle",
+      "task": "asr",
+      "engine": "whisper_hf",
+      "repo": "Hillal-titouh/whisper-small-kabyle-asr",
+      "revision": "9876340bf5f50c172a21d8b294bfcdc9488d15a7",
+      "languages": [
+        {
+          "code": "kab",
+          "label": "Kabyle"
+        }
+      ],
+      "size_mb": 969,
+      "device": "cpu",
+      "license": "apache-2.0",
+      "gated": false,
+      "allow_patterns": [
+        "config.json",
+        "generation_config.json",
+        "preprocessor_config.json",
+        "processor_config.json",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "vocab.json",
+        "merges.txt",
+        "special_tokens_map.json",
+        "added_tokens.json",
+        "normalizer.json",
+        "model.safetensors"
+      ],
+      "notes": "Community Whisper-small fine-tune for Kabyle with an expanded Bookey/BPE tokenizer; no WER published on the model card.",
+      "metrics": {
+        "params_m": 244,
+        "speed": "medium",
+        "speed_note": "relative class, not measured on this machine",
+        "wer": {},
+        "wer_set": "n/a (no benchmark published)",
+        "wer_unmeasured": [
+          "kab"
+        ]
+      },
+      "source": "https://huggingface.co/Hillal-titouh/whisper-small-kabyle-asr"
+    },
+    {
+      "id": "whisper-small-swa",
+      "name": "Whisper small · Swahili (Common Voice)",
+      "task": "asr",
+      "engine": "whisper_hf",
+      "repo": "PaschalK/whisper-swahili-small",
+      "revision": "6a7bba1de513d1f100ef7a68b0544c96e1c708ae",
+      "languages": [
+        {
+          "code": "swa",
+          "label": "Swahili"
+        }
+      ],
+      "size_mb": 969,
+      "device": "cpu",
+      "license": "apache-2.0",
+      "gated": false,
+      "allow_patterns": [
+        "config.json",
+        "generation_config.json",
+        "preprocessor_config.json",
+        "processor_config.json",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "vocab.json",
+        "merges.txt",
+        "special_tokens_map.json",
+        "added_tokens.json",
+        "normalizer.json",
+        "pytorch_model.bin"
+      ],
+      "notes": "Ungated 244M Swahili fine-tune trained on 37,000 Common Voice 11 clips. Card reports 24.18% WER on the Common Voice test split.",
+      "metrics": {
+        "params_m": 244,
+        "speed": "medium",
+        "speed_note": "relative class, not measured on this machine",
+        "wer": {
+          "swa": 24.18
+        },
+        "wer_set": "Common Voice 11 Swahili test set (author card)",
+        "wer_unmeasured": []
+      },
+      "source": "https://huggingface.co/PaschalK/whisper-swahili-small"
+    },
+    {
+      "id": "whisper-small-som",
+      "name": "Whisper small · Somali",
+      "task": "asr",
+      "engine": "whisper_hf",
+      "repo": "hamaada/whisper-finetuned-somali-stt",
+      "revision": "ec377d0d0e85b3effa5e5b19c572d89a48d6ea1a",
+      "languages": [
+        {
+          "code": "som",
+          "label": "Somali"
+        }
+      ],
+      "size_mb": 973,
+      "device": "cpu",
+      "license": "apache-2.0",
+      "gated": false,
+      "allow_patterns": [
+        "config.json",
+        "generation_config.json",
+        "preprocessor_config.json",
+        "processor_config.json",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "vocab.json",
+        "merges.txt",
+        "special_tokens_map.json",
+        "added_tokens.json",
+        "normalizer.json",
+        "model.safetensors"
+      ],
+      "notes": "Whisper-small fine-tune trained on 8 hours of Somali speech. Card reports final WER 0.2315 (23.15%).",
+      "metrics": {
+        "params_m": 244,
+        "speed": "medium",
+        "speed_note": "relative class, not measured on this machine",
+        "wer": {
+          "som": 23.15
+        },
+        "wer_set": "author eval split (8 hours training data)",
+        "wer_unmeasured": []
+      },
+      "source": "https://huggingface.co/hamaada/whisper-finetuned-somali-stt"
     }
   ]
 }
